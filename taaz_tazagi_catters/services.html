@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Services - Taj Taazagi Catters</title>
+  <style>
+    /* ---------- shared reset & base ---------- */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      color:#222; background:#fff; -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* ---------- header/nav (shared style) ---------- */
+    header{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:16px 6%;z-index:1000;background:rgba(255,255,255,0.85);backdrop-filter: blur(0px);border-bottom:1px solid rgba(0,0,0,0.04);transition: all 300ms}
+    header.shrink{padding:8px 6%;backdrop-filter: blur(4px);box-shadow:0 6px 20px rgba(0,0,0,0.06)}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+    .nav{display:flex;gap:22px;align-items:center}
+    .nav a{font-weight:500;opacity:0;transform:translateY(-8px);transition:all 400ms}
+    .nav a.active{color:#be0f3a}
+    .book-btn{background:#be0f3a;padding:10px 18px;border-radius:28px;color:#fff;font-weight:600;box-shadow:0 8px 20px rgba(190,15,58,0.14);transition:transform 220ms}
+    .book-btn::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;height:100%;border-radius:28px;background:rgba(190,15,58,0.16);filter:blur(6px);animation:pulse 2.8s infinite;z-index:-1;opacity:0.9}
+    @keyframes pulse{0%{transform:translate(-50%,-50%) scale(0.9);opacity:0.35}50%{transform:translate(-50%,-50%) scale(1.12);opacity:0.15}100%{transform:translate(-50%,-50%) scale(0.9);opacity:0.35}}
+    header .nav a[data-order="1"]{transition-delay:70ms}
+    header .nav a[data-order="2"]{transition-delay:140ms}
+    header .nav a[data-order="3"]{transition-delay:210ms}
+    header .nav a[data-order="4"]{transition-delay:280ms}
+    header .nav a[data-order="5"]{transition-delay:350ms}
+    header .nav a[data-order="6"]{transition-delay:420ms}
+    header .nav a[data-order="7"]{transition-delay:490ms}
+
+    /* ---------- banner ---------- */
+    .banner-wrap{position:relative;height:320px;margin-top:96px;overflow:hidden}
+    .banner{position:absolute;inset:0;background-image:url("assets/about_background.jpeg");background-size:cover;background-position:center;transition:transform 0.1s linear}
+    .banner-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.32),rgba(0,0,0,0.44));display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center;padding:16px}
+    .banner h1{font-size:40px;font-weight:800;margin-bottom:6px;opacity:0;transform:translateY(16px);animation:bannerIn 800ms forwards 180ms}
+    .banner p{font-size:14px;color:#efeaea;opacity:0;transform:translateY(12px);animation:bannerIn 800ms forwards 320ms}
+    @keyframes bannerIn{to{opacity:1;transform:translateY(0)}}
+
+    /* floating icons */
+    .floating-icons{position:absolute;inset:0;pointer-events:none;z-index:20}
+    .floating-icons .icon{position:absolute;font-size:22px;animation:floatY 6s ease-in-out infinite;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.18))}
+    .floating-icons .i1{left:10%;top:25%}
+    .floating-icons .i2{left:82%;top:20%}
+    .floating-icons .i3{left:50%;top:8%}
+    @keyframes floatY{0%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}100%{transform:translateY(0) rotate(-4deg)}}
+
+    /* ---------- services grid ---------- */
+    .container{max-width:1200px;margin:0 auto;padding:64px 6%}
+    .section-title{font-size:28px;font-weight:800;margin-bottom:18px;opacity:0;transform:translateY(28px);transition:all 700ms}
+    .lead{color:#555;line-height:1.7;margin-bottom:28px;opacity:0;transform:translateY(28px);transition:all 700ms}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 10px 30px rgba(12,12,12,0.06);transition:transform 340ms, box-shadow 340ms;opacity:0;transform:translateY(26px)}
+    .card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(12,12,12,0.09)}
+    .card h4{font-size:18px;margin-bottom:8px}
+    .card p{color:#555;line-height:1.6;font-size:14px}
+    .card .icon{font-size:28px;margin-bottom:12px;display:inline-block}
+
+    /* ---------- CTA strip ---------- */
+    .cta-strip{background:linear-gradient(90deg,#fff0 0,#fff0),#faf5f6;padding:28px;border-radius:10px;margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .cta-strip .left{font-weight:800}
+    .cta-strip .right .book-btn{padding:10px 20px}
+
+    /* reveal helper */
+    .reveal{opacity:0;transform:translateY(26px);transition:all 700ms cubic-bezier(.2,.9,.3,1)}
+    .reveal.show{opacity:1;transform:translateY(0)}
+
+    /* responsive */
+    @media (max-width:980px){
+      .services-grid{grid-template-columns:repeat(2,1fr)}
+      .banner-wrap{height:300px}
+    }
+    @media (max-width:640px){
+      header{padding:12px}
+      .services-grid{grid-template-columns:1fr}
+      .container{padding:32px 5%}
+      .banner h1{font-size:28px}
+      .logo img{width:48px;height:48px}
+    }
+
+    /* footer */
+    footer{padding:36px 6%;background:#fff;border-top:1px solid rgba(0,0,0,0.04);margin-top:32px;color:#555}
+  </style>
+</head>
+<body>
+
+  <header id="siteHeader">
+    <div class="logo">
+      <img src="https://tajtaazagicatters.com/assets/logoCircle-fP27se6m.png" alt="logo">
+      <div>
+        <div style="font-weight:700">Taj Taazagi</div>
+        <div style="font-size:12px;color:#777">Authentic Catering</div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" data-order="1">Home</a>
+      <a href="about.html" data-order="2">About</a>
+      <a href="services.html" class="active" data-order="3">Services</a>
+      <a href="menu.html" data-order="4">Menu</a>
+      <a href="gallery.html" data-order="5">Gallery</a>
+      <a href="blog.html" data-order="6">Blog</a>
+      <a href="contact.html" data-order="7">Contact</a>
+    </nav>
+
+    <a href="booking.html" class="book-btn">Book Now</a>
+  </header>
+
+  <section class="banner-wrap" id="bannerWrap">
+    <div class="banner" id="banner"></div>
+    <div class="banner-overlay">
+      <h1>Our Services</h1>
+      <p>We serve events of all sizes with tailored menus and professional staff.</p>
+    </div>
+    <div class="floating-icons" aria-hidden="true">
+      <div class="icon i1">🍽️</div>
+      <div class="icon i2">🍛</div>
+      <div class="icon i3">🥗</div>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <div class="section-title reveal" id="title">What We Offer</div>
+      <div class="lead reveal" id="lead">From wedding banquets to corporate lunches, we provide end-to-end catering and event services — cuisine, service staff, setup, and cleanup.</div>
+
+      <div class="services-grid" id="grid">
+        <div class="card reveal">
+          <div class="icon">🍽️</div>
+          <h4>Wedding Catering</h4>
+          <p>Personalized wedding menus, buffet or plated service, and full event coordination.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🏢</div>
+          <h4>Corporate Events</h4>
+          <p>Business lunches, conferences and annual dinners with punctual service and premium presentation.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🎉</div>
+          <h4>Private Parties</h4>
+          <p>Birthday parties, anniversaries, and small gatherings with a customized menu and staff.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🧁</div>
+          <h4>Dessert & Bakery</h4>
+          <p>Custom cakes, dessert tables and confectionery made fresh for your event.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🚚</div>
+          <h4>Delivery & Setup</h4>
+          <p>Timely delivery and professional setup so food arrives warm and beautifully presented.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">📋</div>
+          <h4>Full Event Management</h4>
+          <p>Venue coordination, staffing, and menu planning — we can manage everything end-to-end.</p>
+        </div>
+      </div>
+
+      <div class="cta-strip reveal" style="margin-top:34px">
+        <div class="left">Ready to plan your event? Let's make it delicious.</div>
+        <div class="right"><a href="booking.html" class="book-btn">Book Now</a></div>
+      </div>
+    </div>
+    
+  </main>
+
+  <footer>
+    <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;align-items:center">
+      <div>© <strong>Taj Taazagi</strong> — All Rights Reserved</div>
+      <div style="color:#777">Follow us: Instagram • Facebook • Twitter</div>
+    </div>
+  </footer>
+
+  <script>
+    // Shared JS behavior: navbar shrink, parallax banner, reveal-on-scroll, staggered nav
+    (function(){
+      const header = document.getElementById('siteHeader');
+      const banner = document.getElementById('banner');
+      const navLinks = document.querySelectorAll('.nav a');
+      const revealEls = Array.from(document.querySelectorAll('.reveal'));
+
+      // stagger nav links on load
+      window.addEventListener('load', () => {
+        navLinks.forEach((a, idx) => {
+          setTimeout(()=>{ a.style.opacity = 1; a.style.transform='translateY(0)'; }, 80*(idx+1));
+        });
+      });
+
+      function onScroll(){
+        const sc = window.scrollY || window.pageYOffset;
+        if(sc > 40) header.classList.add('shrink'); else header.classList.remove('shrink');
+        // parallax
+        banner.style.transform = `translateY(${sc * 0.22}px) scale(1.02)`;
+        // reveal
+        const vh = window.innerHeight;
+        revealEls.forEach((el,i)=>{
+          const rect = el.getBoundingClientRect();
+          if(rect.top < vh - 100) { el.classList.add('show'); el.style.transitionDelay = `${i*40}ms` }
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, {passive:true});
+      window.addEventListener('load', onScroll);
+    })();
+  </script>
+</body>
+</html>

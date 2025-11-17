@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Taj Taazagi Catters</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif;}
+
+        body{
+            height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:url('login_background.jpeg') no-repeat center center/cover;
+            overflow:hidden;
+        }
+
+        .login-container{
+            background:rgba(255,255,255,0.95);
+            padding:40px 30px;
+            border-radius:12px;
+            box-shadow:0 15px 40px rgba(0,0,0,0.2);
+            width:350px;
+            animation:fadeIn 1s ease forwards;
+        }
+
+        h2{
+            text-align:center;
+            color:#be0f3a;
+            margin-bottom:25px;
+            font-size:28px;
+            font-weight:700;
+        }
+
+        label{
+            display:block;
+            margin:12px 0 6px;
+            font-weight:500;
+            color:#333;
+        }
+
+        input[type="email"],
+        input[type="password"]{
+            width:100%;
+            padding:12px 14px;
+            border-radius:8px;
+            border:1px solid #ddd;
+            margin-bottom:8px;
+            transition:all 0.3s ease;
+        }
+
+        input:focus{
+            border-color:#be0f3a;
+            box-shadow:0 0 8px rgba(190,15,58,0.4);
+            outline:none;
+        }
+
+        /* Password wrapper */
+        .password-wrapper{
+            position:relative;
+        }
+        .password-wrapper input{
+            padding-right:40px;
+        }
+        .toggle-password{
+            position:absolute;
+            right:10px;
+            top:50%;
+            transform:translateY(-50%);
+            cursor:pointer;
+            color:#888;
+            font-size:18px;
+        }
+
+        button{
+            width:100%;
+            padding:12px 0;
+            background:#be0f3a;
+            border:none;
+            border-radius:8px;
+            color:#fff;
+            font-weight:600;
+            cursor:pointer;
+            transition:all 0.3s ease;
+            margin-top:10px;
+        }
+
+        button:hover{
+            background:#d41946;
+            transform:translateY(-2px);
+            box-shadow:0 6px 12px rgba(190,15,58,0.3);
+        }
+
+        .login-footer{
+            text-align:center;
+            margin-top:18px;
+            font-size:14px;
+        }
+        .login-footer a{
+            color:#be0f3a;
+            text-decoration:none;
+            font-weight:500;
+        }
+
+        @keyframes fadeIn{
+            from{opacity:0; transform:translateY(30px);}
+            to{opacity:1; transform:translateY(0);}
+        }
+
+        @media(max-width:400px){
+            .login-container{
+                width:90%;
+                padding:30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>LOG-IN</h2>
+    <form onsubmit="event.preventDefault(); window.location.href='index.html';">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label for="password">Password</label>
+        <div class="password-wrapper">
+            <input type="password" id="password" placeholder="Enter your password" required>
+            <span class="toggle-password" onclick="togglePassword()">👁️</span>
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+    <div class="login-footer">
+        Don't have an account? <a href="register.html">Sign Up</a>
+    </div>
+</div>
+
+<script>
+    // Eye toggle function
+    function togglePassword(){
+        const pass = document.getElementById('password');
+        pass.type = pass.type === 'password' ? 'text' : 'password';
+    }
+</script>
+
+</body>
+</html>

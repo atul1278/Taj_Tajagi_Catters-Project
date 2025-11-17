@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About Us - Taj Taazagi Catters</title>
+
+  <style>
+    /* ---------------- Reset & base ---------------- */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#222;
+      background:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block;height:auto}
+
+    /* ---------------- HEADER / NAV ---------------- */
+    header{
+      position:fixed;
+      left:0;right:0;top:0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:16px 6%;
+      z-index:1000;
+      background:rgba(255,255,255,0.85);
+      backdrop-filter: blur(0px);
+      border-bottom:1px solid rgba(0,0,0,0.04);
+      transition: all 300ms cubic-bezier(.2,.9,.3,1);
+      box-shadow:0 0 0 rgba(0,0,0,0);
+    }
+    header.shrink{
+      padding:8px 6%;
+      background:rgba(255,255,255,0.88);
+      backdrop-filter: blur(4px);
+      box-shadow:0 6px 20px rgba(0,0,0,0.06);
+    }
+
+    .logo{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+    .nav{
+      display:flex;align-items:center;gap:28px;
+    }
+    .nav a{
+      font-weight:500;color:#222;opacity:0; transform:translateY(-8px);
+      display:inline-block; padding:6px 0;
+      transition: all 400ms ease;
+    }
+    /* active color */
+    .nav a.active{ color:#be0f3a }
+
+    /* Book Now Button */
+    .book-btn{
+      margin-left:18px;
+      background:#be0f3a;
+      padding:10px 20px;
+      color:#fff;
+      border-radius:28px;
+      display:inline-block;
+      font-weight:600;
+      box-shadow:0 8px 20px rgba(190,15,58,0.14);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+      position:relative;
+      overflow:visible;
+    }
+    /* glow pulse */
+    .book-btn::after{
+      content:"";
+      position:absolute;
+      left:50%; top:50%;
+      transform:translate(-50%,-50%) scale(1);
+      width:100%; height:100%;
+      border-radius:28px;
+      background:rgba(190,15,58,0.18);
+      z-index:-1;
+      filter:blur(6px);
+      opacity:0.9;
+      transition: transform 500ms ease, opacity 500ms ease;
+      animation: pulse 2.8s infinite;
+    }
+    .book-btn:hover{ transform:translateY(-3px) scale(1.02) }
+    @keyframes pulse{
+      0%{ transform:translate(-50%,-50%) scale(0.9); opacity:0.35; }
+      50%{ transform:translate(-50%,-50%) scale(1.15); opacity:0.15; }
+      100%{ transform:translate(-50%,-50%) scale(0.9); opacity:0.35; }
+    }
+
+    /* ---------------- BANNER (PARALLAX) ---------------- */
+    .banner-wrap{
+      position:relative;
+      width:100%;
+      height:360px;
+      overflow:hidden;
+      margin-top:96px; /* space for header */
+    }
+    /* parallax image container */
+    .banner{
+      position:absolute;left:0;right:0;top:0;bottom:0;
+      background-image: url("assets/about_background.jpeg");
+      background-size:cover;
+      background-position:center;
+      transform:translateZ(0);
+      transition: transform 0.1s linear;
+    }
+    .banner-overlay{
+      position:absolute;left:0;right:0;top:0;bottom:0;
+      background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.45));
+      display:flex;flex-direction:column;justify-content:center;align-items:center;
+      color:#fff;text-align:center;padding:30px;
+    }
+    .banner h1{ font-size:46px; font-weight:800; margin-bottom:8px; opacity:0; transform:translateY(18px); animation: bannerText 900ms forwards 200ms;}
+    .banner p{ font-size:15px; opacity:0; transform:translateY(12px); animation: bannerText 900ms forwards 350ms; color:#efeaea}
+    @keyframes bannerText{
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    /* floating icons around banner (delicate) */
+    .floating-icons{
+      pointer-events:none;
+      position:absolute;
+      inset:0;
+      z-index:20;
+    }
+    .floating-icons .icon{
+      position:absolute;
+      font-size:22px;
+      opacity:0.9;
+      transform-origin:center;
+      animation: floatY 6s ease-in-out infinite;
+      filter:drop-shadow(0 4px 12px rgba(0,0,0,0.18));
+    }
+    .floating-icons .i1{ left:10%; top:25%; animation-delay:0s;}
+    .floating-icons .i2{ left:82%; top:20%; animation-delay:1.3s; animation-duration:5.6s}
+    .floating-icons .i3{ left:50%; top:8%; animation-delay:0.6s; animation-duration:7s}
+    .floating-icons .i4{ left:20%; top:65%; animation-delay:1.8s; animation-duration:6.5s}
+    .floating-icons .i5{ left:78%; top:75%; animation-delay:0.2s; animation-duration:5.8s}
+    @keyframes floatY{
+      0%{ transform:translateY(0) rotate(-4deg) }
+      50%{ transform:translateY(-12px) rotate(4deg) }
+      100%{ transform:translateY(0) rotate(-4deg) }
+    }
+
+
+
+    /* ---------------- CONTENT SECTIONS ---------------- */
+    main{display:block}
+
+    /* About section (two column) */
+    .about-section{
+      display:flex;
+      gap:48px;
+      align-items:center;
+      padding:72px 6%;
+      max-width:1200px;margin:0 auto;
+    }
+    .col-left{flex:1; padding-right:12px}
+    .col-right{flex:1; padding-left:12px}
+    .about-title{
+      font-size:34px;font-weight:800;margin-bottom:12px;line-height:1.05;
+      opacity:0; transform:translateY(26px); transition:all 700ms cubic-bezier(.2,.9,.3,1);
+    }
+    .about-text{ color:#444; line-height:1.68; margin-bottom:18px; opacity:0; transform:translateY(26px); transition:all 700ms cubic-bezier(.2,.9,.3,1) }
+    .about-cta{ margin-top:8px; opacity:0; transform:translateY(26px); transition:all 700ms cubic-bezier(.2,.9,.3,1) }
+
+    /* image card with subtle zoom */
+    .img-card{
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 15px 40px rgba(12,12,12,0.08);
+      transform:translateY(18px) scale(0.96);
+      opacity:0;
+      transition: all 700ms cubic-bezier(.2,.9,.3,1);
+    }
+    .img-card img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* ---------------- SECOND SECTION (inverted layout on smaller) ---------------- */
+    .section2{
+      display:flex; gap:48px; align-items:center;
+      padding:80px 6% 120px 6%;
+      max-width:1200px;margin:0 auto;
+    }
+    .section2 .text{ flex:1 }
+    .section2 h3{ font-size:28px; font-weight:800; margin-bottom:10px; opacity:0; transform:translateY(26px) }
+    .section2 p{ color:#444; line-height:1.7; opacity:0; transform:translateY(26px) }
+    .section2 .book-btn{ margin-top:12px }
+
+    /* reveal class makes elements visible */
+    .reveal{ opacity:0; transform:translateY(26px) scale(0.98); transition: all 700ms cubic-bezier(.2,.9,.3,1) }
+    .reveal.show{ opacity:1; transform:translateY(0) scale(1) }
+
+    /* image hover zoom */
+    .img-card:hover img{ transform:scale(1.06); transition: transform 600ms cubic-bezier(.2,.9,.3,1) }
+    .img-card img{ transition: transform 900ms cubic-bezier(.2,.9,.3,1); transform-origin:center center }
+
+    /* ---------------- small screen adjustments ---------------- */
+    @media (max-width:980px){
+      .about-section{ padding:48px 6%; gap:24px; flex-direction:column-reverse; text-align:center }
+      .section2{ padding:56px 6%; flex-direction:column; text-align:center }
+      .nav{ gap:16px }
+      .logo img{ width:52px;height:52px }
+      .banner-wrap{ height:320px }
+      .banner h1{ font-size:36px }
+      header{ padding:10px 6% }
+      header.shrink{ padding:8px 6% }
+    }
+
+    /* stagger animation helpers for menu items */
+    .nav a[data-order="1"]{ transition-delay: 70ms }
+    .nav a[data-order="2"]{ transition-delay: 140ms }
+    .nav a[data-order="3"]{ transition-delay: 210ms }
+    .nav a[data-order="4"]{ transition-delay: 280ms }
+    .nav a[data-order="5"]{ transition-delay: 350ms }
+    .nav a[data-order="6"]{ transition-delay: 420ms }
+    .nav a[data-order="7"]{ transition-delay: 490ms }
+
+    /* small accessibility improvements */
+    .visually-hidden{position:absolute !important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="siteHeader" aria-label="Main navigation">
+    <div class="logo">
+      <img src="https://tajtaazagicatters.com/assets/logoCircle-fP27se6m.png" alt="Taj Taazagi Logo (placeholder)">
+      <div>
+        <div style="font-weight:700;color:#222">Taj Taazagi</div>
+        <div style="font-size:12px;color:#777;margin-top:2px">The authentic taste of b'rit</div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" data-order="1">Home</a>
+      <a href="about.html" class="active" data-order="2">About</a>
+      <a href="services.html" data-order="3">Services</a>
+      <a href="menu.html" data-order="4">Menu</a>
+      <a href="gallery.html" data-order="5">Gallery</a>
+      <a href="blog.html" data-order="6">Blog</a>
+      <a href="contact.html" data-order="7">Contact</a>
+    </nav>
+
+    <a href="booking.html" class="book-btn" id="bookBtn" aria-label="Book Now">Book Now</a>
+  </header>
+
+  <!-- BANNER (PARALLAX + FLOATING ICONS) -->
+  <section class="banner-wrap" id="bannerWrap">
+    <div class="banner" id="banner"></div>
+
+    <div class="banner-overlay" aria-hidden="true">
+      <h1>About Us</h1>
+      <p>Home / About Us</p>
+    </div>
+
+    <div class="floating-icons" aria-hidden="true">
+      <div class="icon i1" style="font-size:26px">🍽️</div>
+      <div class="icon i2" style="font-size:28px">🥗</div>
+      <div class="icon i3" style="font-size:30px">🍲</div>
+      <div class="icon i4" style="font-size:24px">🍰</div>
+      <div class="icon i5" style="font-size:22px">☕</div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="aboutSection">
+      <div class="col-left">
+        <div class="about-title reveal" id="aboutTitle">A Quality-Driven Catering Company</div>
+
+        <div class="about-text reveal" id="aboutText">
+          <p>
+            Taj Taazagi Catters Service is a professional catering company that was established in 1998,
+            offering comprehensive services to meet all your culinary needs for nearly two decades.
+          </p>
+          <p style="margin-top:12px">
+            Our primary goal is to provide a unique and memorable dining experience with each meal
+            we serve. We are committed to maintaining uncompromised quality, exceptional hygiene
+            standards, meticulous presentation, and attention to detail to ensure the utmost satisfaction.
+          </p>
+        </div>
+
+        <div class="about-cta reveal" id="aboutCta">
+          <a href="assets/booking.html" class="book-btn">Book Now</a>
+        </div>
+      </div>
+
+      <div class="col-right">
+        <div class="img-card reveal" id="chefCard" aria-hidden="false">
+          <img src="assets/pizza.jpeg" alt="Chef with flambé">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECOND SECTION -->
+    <section class="section2" id="section2">
+      <div class="img-card reveal" style="flex:1" id="foodCard">
+        <img src="assets/Noodles.jpeg" alt="Plated food on table">
+      </div>
+
+      <div class="text" style="flex:1">
+        <h3 class="reveal" id="sec2Title">Indulge in a celebration with great food!</h3>
+        <p class="reveal" id="sec2Text">
+          Our services are crafted to satisfy every occasion — from intimate dinners to grand celebrations.
+          We prioritize taste, presentation, and hygiene, delivering unforgettable culinary moments.
+        </p>
+        <a href="assets/booking.html" class="book-btn reveal" id="sec2Btn">Book Now</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /******************************
+     * Animations & Interactions
+     ******************************/
+
+    (function () {
+      const header = document.getElementById('siteHeader');
+      const banner = document.getElementById('banner');
+      const bannerWrap = document.getElementById('bannerWrap');
+      const navLinks = document.querySelectorAll('.nav a');
+
+      /* Stagger-in nav links on load */
+      window.addEventListener('load', () => {
+        navLinks.forEach((a, idx) => {
+          setTimeout(() => {
+            a.style.opacity = 1;
+            a.style.transform = 'translateY(0)';
+          }, 80 * (idx + 1));
+        });
+      });
+
+      /* SHRINK header on scroll and reveal nav background */
+      function onScrollHeader() {
+        const sc = window.scrollY || window.pageYOffset;
+        if (sc > 40) header.classList.add('shrink'); else header.classList.remove('shrink');
+      }
+
+      /* PARALLAX effect for banner image (subtle) */
+      function onParallax() {
+        const sc = window.scrollY || window.pageYOffset;
+        // move the background slower than scroll for parallax feel
+        const speed = 0.35;
+        const translateY = Math.round(sc * speed);
+        // translate on Y to create parallax
+        banner.style.transform = `translateY(${translateY * 0.3}px) scale(1.02)`;
+      }
+
+      /* SCROLL-REVEAL elements */
+      const revealEls = Array.from(document.querySelectorAll('.reveal'));
+      function revealOnScroll() {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        revealEls.forEach((el, i) => {
+          const rect = el.getBoundingClientRect();
+          const threshold = vh - 100;
+          if (rect.top <= threshold) {
+            // add show class
+            el.classList.add('show');
+            // small stagger for child text blocks
+            el.style.transitionDelay = `${Math.min(200, i * 50)}ms`;
+          }
+        });
+      }
+
+      /* Floating icons subtle rotation offset for natural motion */
+      // apply small random phase offsets once
+      document.querySelectorAll('.floating-icons .icon').forEach((ic, i) => {
+        ic.style.transform += ` translateZ(0)`;
+        ic.style.animationDelay = `${(i * 0.4)}s`;
+      });
+
+      /* Button keyboard focus outline for accessibility */
+      document.querySelectorAll('.book-btn').forEach(btn => {
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') btn.click();
+        });
+      });
+
+      /* attach events */
+      window.addEventListener('scroll', () => {
+        onScrollHeader();
+        onParallax();
+        revealOnScroll();
+      });
+      window.addEventListener('load', () => {
+        // initial run
+        onScrollHeader();
+        onParallax();
+        revealOnScroll();
+      });
+
+      /* small performance-friendly throttle for scroll handlers (requestAnimationFrame) */
+      (function throttleScroll() {
+        let running = false;
+        function run() {
+          if (running) return;
+          running = true;
+          requestAnimationFrame(() => {
+            onScrollHeader();
+            onParallax();
+            revealOnScroll();
+            running = false;
+          });
+        }
+        window.addEventListener('scroll', run, { passive: true });
+      })();
+
+    })();
+  </script>
+</body>
+</html>

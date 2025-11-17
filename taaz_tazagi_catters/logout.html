@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logout - Taj Taazagi Catters</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: url('logout_background.jpeg') no-repeat center center/cover;
+            color: #be0f3a;
+            text-align: center;
+        }
+        .message {
+            background: rgba(255,255,255,0.95);
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            animation: fadeIn 1s ease forwards;
+        }
+        .message a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #be0f3a;
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .message a:hover {
+            background: #d41946;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(190,15,58,0.3);
+        }
+        @keyframes fadeIn{
+            from{opacity:0; transform:translateY(30px);}
+            to{opacity:1; transform:translateY(0);}
+        }
+    </style>
+</head>
+<body>
+    <div class="message">
+        <h2>You have successfully logged out!</h2>
+        <p>Thank you for visiting Taj Taazagi Catters.</p>
+        <a href="login.html">LOG-IN</a>
+    </div>
+</body>
+</html>

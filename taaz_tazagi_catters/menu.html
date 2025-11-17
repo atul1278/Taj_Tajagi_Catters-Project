@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Menu & Events — Taj Taazagi Catters</title>
+<style>
+  /* ---------- Reset & Base ---------- */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Poppins",system-ui,Roboto,Arial;
+    color:#222;background:#fff; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed;left:0;right:0;top:0;height:68px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;padding:0 5%;
+    background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+    border-bottom:1px solid rgba(0,0,0,0.04);z-index:1200;transition:all .28s;
+  }
+  header.shrink{height:56px;backdrop-filter:blur(6px);box-shadow:0 8px 30px rgba(0,0,0,0.06)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:46px;height:46px;border-radius:8px}
+  .brand .name{font-weight:700}
+
+  nav.nav{display:flex;gap:18px;align-items:center}
+  nav.nav a{padding:8px 10px;border-radius:10px;opacity:0;transform:translateY(-6px);transition:all .36s}
+  nav.nav a.active{color:#be0f3a;font-weight:600}
+  nav.nav a:hover{background:rgba(190,15,58,0.06);color:#be0f3a}
+
+  .cta-book{background:#be0f3a;color:#fff;padding:9px 16px;border-radius:28px;font-weight:600;box-shadow:0 8px 20px rgba(190,15,58,0.12)}
+
+  /* ---------- Banner ---------- */
+  .banner-wrap{height:300px;margin-top:68px;position:relative;overflow:hidden}
+  .banner{position:absolute;inset:0;background-image:url("assets/about_background.jpeg");background-size:cover;background-position:center;transition:transform .2s linear}
+  .banner-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.28),rgba(0,0,0,0.44));display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center;padding:18px}
+  .banner h1{font-size:40px;font-weight:800;margin-bottom:6px;letter-spacing:0.6px;transform:translateY(8px);opacity:0;animation:banIn .7s forwards .12s}
+  .banner p{color:#f3eaea;opacity:0;transform:translateY(8px);animation:banIn .7s forwards .3s}
+  @keyframes banIn{to{opacity:1;transform:translateY(0)}}
+
+  /* ---------- Layout ---------- */
+  .container{max-width:1200px;margin:0 auto;padding:42px 5%}
+  .flex-row{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+  /* ---------- Tabs with hover animation ---------- */
+  .menu-tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+  .tab{
+    padding:10px 14px;border-radius:28px;background:#fff;border:1px solid rgba(0,0,0,0.06);
+    cursor:pointer;font-weight:600;position:relative;overflow:hidden;transition:all .28s;
+  }
+  .tab:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(0,0,0,0.06)}
+  .tab.active{background:linear-gradient(90deg,#ffefdc,#ffe4b3);color:#a33d3d;border-color:transparent;box-shadow:0 12px 40px rgba(255,196,74,0.12)}
+  .tab .pulse{position:absolute;right:8px;top:6px;width:8px;height:8px;border-radius:50%;background:#ffd580;box-shadow:0 0 10px #ffd580;opacity:.85;transform:scale(.9);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{transform:scale(.9);}50%{transform:scale(1.2)}100%{transform:scale(.9)}}
+
+  /* ---------- Menu grid ---------- */
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:38px;align-items:start}
+  .dish{
+    background:#fff;border-radius:14px;padding:14px;display:flex;gap:14px;align-items:flex-start;border:1px solid rgba(0,0,0,0.06);position:relative;overflow:hidden;
+    transform:translateY(12px);opacity:0;animation:enterCard .6s forwards;transition:transform .28s,box-shadow .28s;
+  }
+  .dish:nth-child(1){animation-delay:.08s}.dish:nth-child(2){animation-delay:.14s}.dish:nth-child(3){animation-delay:.20s}
+  .dish:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,0.07)}
+  @keyframes enterCard{to{transform:none;opacity:1}}
+
+  .dish .img{width:120px;height:86px;border-radius:10px;overflow:hidden;flex-shrink:0}
+  .dish .img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .dish:hover .img img{transform:scale(1.08)}
+  .dish h4{font-size:16px;margin-bottom:6px}
+  .dish p{color:#666;font-size:14px;line-height:1.4}
+  .dish .price{margin-left:auto;font-weight:800;color:#be0f3a}
+
+  /* shine effect */
+  .dish::after{content:"";position:absolute;left:-120%;top:0;width:60%;height:100%;background:linear-gradient(120deg,rgba(255,255,255,0.06),rgba(255,255,255,0.35),rgba(255,255,255,0.06));transform:skewX(-22deg);transition:left .6s}
+  .dish:hover::after{left:120%}
+
+  /* ---------- Event cards ---------- */
+  .events-wrap{margin-top:26px}
+  .events-title{font-size:28px;font-weight:800;margin-bottom:18px}
+  .event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+  .event-card{
+    background:linear-gradient(180deg,#fff,#fff);border-radius:14px;overflow:hidden;border:1px solid rgba(0,0,0,0.06);
+    box-shadow:0 12px 35px rgba(0,0,0,0.06);transition:transform .36s,box-shadow .36s;position:relative;
+  }
+  .event-card:hover{transform:translateY(-10px);box-shadow:0 20px 55px rgba(0,0,0,0.10)}
+  .event-media{height:170px;overflow:hidden}
+  .event-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .event-card:hover .event-media img{transform:scale(1.06)}
+  .event-body{padding:16px}
+  .event-body h3{font-size:18px;margin-bottom:8px}
+  .event-body p{color:#555;font-size:14px;margin-bottom:12px}
+  .event-actions{display:flex;gap:10px;align-items:center}
+  .btn-sm{padding:8px 12px;border-radius:12px;border:none;cursor:pointer;font-weight:700}
+  .btn-more{background:#fff;border:1px solid #ffd89a;color:#b64926}
+  .btn-book{background:linear-gradient(90deg,#ffb84d,#ff7f50);color:#fff;box-shadow:0 10px 26px rgba(255,127,80,0.18)}
+
+  /* tag ribbon */
+  .ribbon{position:absolute;left:12px;top:12px;background:linear-gradient(90deg,#ffcf7a,#ff9f5e);color:#000;padding:6px 10px;border-radius:8px;font-weight:700;font-size:13px;box-shadow:0 6px 18px rgba(255,160,70,0.12)}
+
+  /* ---------- Cards details modal & book modal ---------- */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(9,12,18,0.45);display:flex;align-items:center;justify-content:center;z-index:2000;opacity:0;pointer-events:none;transition:opacity .22s}
+  .modal-backdrop.show{opacity:1;pointer-events:auto}
+  .modal{
+    width:94%;max-width:760px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.35);transform:translateY(18px);transition:transform .28s,opacity .24s;
+  }
+  .modal.show{transform:translateY(0)}
+  .modal-header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #f1f1f1}
+  .modal-body{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px}
+  .modal-body img{width:100%;height:220px;object-fit:cover;border-radius:8px}
+  .modal-close{background:transparent;border:none;font-size:20px;cursor:pointer}
+  .modal-footer{padding:14px 20px;border-top:1px solid #f1f1f1;display:flex;gap:12px;justify-content:flex-end}
+
+  /* booking form inside modal */
+  .form-row{display:flex;gap:12px}
+  .form-row .col{flex:1}
+  .input{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e6e6}
+
+  /* ---------- Lightning / flash animation (subtle) ---------- */
+  .lightning{
+    position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;mix-blend-mode:screen;opacity:0;animation:flash 6s infinite;
+    background:linear-gradient(180deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.06) 3%, rgba(255,255,255,0.0) 6%);
+  }
+  @keyframes flash{
+    0%,30%,60%,100%{opacity:0}
+    2%{opacity:0.18}
+    4%{opacity:0}
+    32%{opacity:0.12}
+    34%{opacity:0}
+    62%{opacity:0.10}
+  }
+
+  /* ---------- Particles glow (decorative) ---------- */
+  .particles{position:absolute;right:6%;top:18%;width:180px;height:180px;border-radius:50%;background:radial-gradient(ellipse at center,#fff8e1 0%,rgba(255,200,60,0.08)40%,transparent 60%);filter:blur(18px);opacity:.7;pointer-events:none}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:1024px){
+    .menu-grid{grid-template-columns:repeat(2,1fr)}
+    .event-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:700px){
+    nav.nav{display:none}
+    header{padding:0 5%;height:64px}
+    .menu-grid{grid-template-columns:1fr}
+    .banner-wrap{height:220px}
+    .banner h1{font-size:28px}
+    .modal-body{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+  <div class="lightning" aria-hidden="true"></div>
+  <div class="particles" aria-hidden="true"></div>
+
+  <header id="siteHeader">
+    <div class="brand">
+      <img src="https://tajtaazagicatters.com/assets/logoCircle-fP27se6m.png" alt="logo">
+      <div class="name">Taj Taazagi</div>
+    </div>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="menu.html" class="active">Menu</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <button class="cta-book" id="topBookBtn">Book Now</button>
+  </header>
+
+  <section class="banner-wrap" aria-hidden="true">
+    <div class="banner" role="img" aria-label="banner"></div>
+    <div class="banner-overlay">
+      <h1>Our Menu & Events</h1>
+      <p>We design menus and experiences for every celebration — from intimate dinners to grand weddings.</p>
+    </div>
+  </section>
+
+  <main class="container" id="main">
+
+    <!-- tabs -->
+    <div class="flex-row" style="margin-bottom:8px;align-items:center">
+      <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+        <div class="tab active" data-cat="all" role="tab" tabindex="0">All <span class="pulse" aria-hidden="true"></span></div>
+        <div class="tab" data-cat="starters" role="tab" tabindex="0">Starters</div>
+        <div class="tab" data-cat="main" role="tab" tabindex="0">Main Course</div>
+        <div class="tab" data-cat="dessert" role="tab" tabindex="0">Dessert</div>
+        <div class="tab" data-cat="beverages" role="tab" tabindex="0">Beverages</div>
+      </div>
+
+      <div style="display:flex;gap:12px;align-items:center">
+        <button class="tab" id="filterVeg">Veg</button>
+        <button class="tab" id="filterNonVeg">Non-Veg</button>
+      </div>
+    </div>
+
+    <!-- menu grid -->
+    <section class="menu-grid" id="menuGrid" aria-live="polite">
+      <!-- sample dishes - images are placeholders -->
+      <article class="dish" data-cat="starters" data-type="veg" aria-labelledby="d1">
+        <div class="img"><img src="assets/grilled_paneer_tikka.jpeg" alt="Paneer Tikka"></div>
+        <div>
+          <h4 id="d1">Paneer Tikka</h4>
+          <p>Char-grilled paneer marinated in rich spices and yogurt. Perfect starter for parties.</p>
+        </div>
+        <div class="price">₹250</div>
+      </article>
+
+      <article class="dish" data-cat="main" data-type="nonveg" aria-labelledby="d2">
+        <div class="img"><img src="assets/butter_chicken.jpeg" alt="Butter Chicken"></div>
+        <div>
+          <h4 id="d2">Butter Chicken</h4>
+          <p>Classic butter chicken simmered in a creamy tomato gravy. Crowd favorite.</p>
+        </div>
+        <div class="price">₹380</div>
+      </article>
+
+      <article class="dish" data-cat="dessert" data-type="veg" aria-labelledby="d3">
+        <div class="img"><img src="assets/gulab_jamun.jpeg" alt="Gulab Jamun"></div>
+        <div>
+          <h4 id="d3">Gulab Jamun</h4>
+          <p>Soft milk dumplings soaked in fragrant sugar syrup — simple delight.</p>
+        </div>
+        <div class="price">₹120</div>
+      </article>
+
+      <article class="dish" data-cat="beverages" data-type="veg" aria-labelledby="d4">
+        <div class="img"><img src="assets/Chai_Tea_Mix.jpeg" alt="Masala Chai"></div>
+        <div>
+          <h4 id="d4">Masala Chai</h4>
+          <p>Spiced tea brewed with whole spices and milk — classic comfort drink.</p>
+        </div>
+        <div class="price">₹40</div>
+      </article>
+
+      <article class="dish" data-cat="main" data-type="veg" aria-labelledby="d5">
+        <div class="img"><img src="assets/Hyderabadi_Biryani.jpeg" alt="Vegetable Biryani"></div>
+        <div>
+          <h4 id="d5">Vegetable Biryani</h4>
+          <p>Aromatic basmati rice cooked with vegetables & special spices.</p>
+        </div>
+        <div class="price">₹320</div>
+      </article>
+
+      <article class="dish" data-cat="starters" data-type="veg" aria-labelledby="d6">
+        <div class="img"><img src="assets/Hara_bhara_kebab.jpeg" alt="Hara Bhara Kebab"></div>
+        <div>
+          <h4 id="d6">Hara Bhara Kebab</h4>
+          <p>Green vegetable patties shallow-fried till crisp. Healthy & tasty.</p>
+        </div>
+        <div class="price">₹220</div>
+      </article>
+    </section>
+
+    <!-- events -->
+    <section class="events-wrap" aria-labelledby="eventsTitle">
+      <h2 id="eventsTitle" class="events-title">Event Catering Packages</h2>
+
+      <div class="event-grid" id="eventGrid">
+        <!-- Event cards are data-driven: data-details holds JSON-like info (string) -->
+        <!-- Birthday -->
+        <div class="event-card" data-event='{"title":"Birthday Parties","price":"From ₹8,000","details":"Custom birthday menus, live counters, cake & dessert counters, themed decor, balloon & stage setup.","capacity":"Up to 150 guests","image":"birthday.jpeg"}'>
+          <div class="ribbon">Popular</div>
+          <div class="event-media"><img src="assets/birthday.jpeg" alt="Birthday Catering"></div>
+          <div class="event-body">
+            <h3>Birthday Parties</h3>
+            <p>Make birthdays memorable with delicious live counters & custom menus.</p>
+            <div class="event-actions">
+              <button class="btn-sm btn-more" data-action="more">Show More</button>
+              <button class="btn-sm btn-book" data-action="book">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wedding -->
+        <div class="event-card" data-event='{"title":"Wedding Catering","price":"From ₹60,000","details":"Multi-course menus, plated service or buffet, waitstaff, floral decor coordination, tasting sessions.","capacity":"Up to 1000 guests","image":"wedding.jpeg"}'>
+          <div class="ribbon">Premium</div>
+          <div class="event-media"><img src="assets/wedding_option.jpeg" alt="Wedding Catering"></div>
+          <div class="event-body">
+            <h3>Wedding Catering</h3>
+            <p>Premium catering setup for weddings with multi-course luxury menus.</p>
+            <div class="event-actions">
+              <button class="btn-sm btn-more" data-action="more">Show More</button>
+              <button class="btn-sm btn-book" data-action="book">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Anniversary -->
+        <div class="event-card" data-event='{"title":"Anniversary Dinners","price":"From ₹12,000","details":"Curated anniversary dinners, private seating, custom desserts & live music options.","capacity":"Up to 80 guests","image":"anniversary.jpeg"}'>
+          <div class="event-media"><img src="assets/outdoor_hotel.jpeg" alt="Anniversary Catering"></div>
+          <div class="event-body">
+            <h3>Anniversary Dinners</h3>
+            <p>Celebrate love with a perfectly curated anniversary dining experience.</p>
+            <div class="event-actions">
+              <button class="btn-sm btn-more" data-action="more">Show More</button>
+              <button class="btn-sm btn-book" data-action="book">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Corporate -->
+        <div class="event-card" data-event='{"title":"Corporate Events","price":"From ₹15,000","details":"Business lunches, conferences, team dinners, buffet or plated options and onsite service.","capacity":"Up to 500 guests","image":"corporate.jpeg"}'>
+          <div class="event-media"><img src="assets/corporate_cattering.jpeg" alt="Corporate Catering"></div>
+          <div class="event-body">
+            <h3>Corporate Events</h3>
+            <p>Professional catering for your meetings, seminars & office celebrations.</p>
+            <div class="event-actions">
+              <button class="btn-sm btn-more" data-action="more">Show More</button>
+              <button class="btn-sm btn-book" data-action="book">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seasonal -->
+        <div class="event-card" data-event='{"title":"Seasonal Specials","price":"From ₹7,000","details":"Festive menus crafted specially for cultural celebrations & seasonal tastes with local produce.","capacity":"Customizable","image":"seasonal.jpeg"}'>
+          <div class="event-media"><img src="assets/vadapaw.jpeg" alt="Seasonal Catering"></div>
+          <div class="event-body">
+            <h3>Seasonal Specials</h3>
+            <p>Festive menus crafted specially for cultural celebrations & seasons.</p>
+            <div class="event-actions">
+              <button class="btn-sm btn-more" data-action="more">Show More</button>
+              <button class="btn-sm btn-book" data-action="book">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Extra: High-Tea -->
+        <div class="event-card" data-event='{"title":"High-Tea & Brunch","price":"From ₹6,000","details":"Elegant brunch & high-tea setups with finger foods, pastries and premium teas/coffees.","capacity":"Up to 60 guests","image":"brunch.jpeg"}'>
+          <div class="event-media"><img src="assets/Chai_Tea_Mix.jpeg" alt="High Tea"></div>
+          <div class="event-body">
+            <h3>High-Tea & Brunch</h3>
+            <p>Charming high-tea setups for intimate gatherings and social meetups.</p>
+            <div class="event-actions">
+              <button class="btn-sm btn-more" data-action="more">Show More</button>
+              <button class="btn-sm btn-book" data-action="book">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Extra: Dessert Bar -->
+        <div class="event-card" data-event='{"title":"Dessert Bar","price":"From ₹4,000","details":"Custom dessert bars, live crepe or waffle stations, plated desserts & petit fours.","capacity":"Customizable","image":"dessertbar.jpeg"}'>
+          <div class="event-media"><img src="assets/desertbar.jpeg" alt="Dessert Bar"></div>
+          <div class="event-body">
+            <h3>Dessert Bar</h3>
+            <p>Decadent dessert displays & live sweet stations to sweeten any event.</p>
+            <div class="event-actions">
+              <button class="btn-sm btn-more" data-action="more">Show More</button>
+              <button class="btn-sm btn-book" data-action="book">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Extra: Street Food Festival -->
+        <div class="event-card" data-event='{"title":"Street Food Festivals","price":"From ₹20,000","details":"Large-scale street food setups — multiple counters, live grills and crowd management.","capacity":"Large scale","image":"streetfood.jpeg"}'>
+          <div class="ribbon">Festive</div>
+          <div class="event-media"><img src="assets/golgappe.jpeg" alt="Street Food"></div>
+          <div class="event-body">
+            <h3>Street Food Festivals</h3>
+            <p>Bring the market vibes with multiple live counters and authentic street eats.</p>
+            <div class="event-actions">
+              <button class="btn-sm btn-more" data-action="more">Show More</button>
+              <button class="btn-sm btn-book" data-action="book">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer style="padding:36px 5%;border-top:1px solid rgba(0,0,0,0.05);margin-top:36px;">
+    <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <div style="font-weight:600">© Taj Taazagi</div>
+      <div style="color:#777">Contact: +91 98765 43210</div>
+    </div>
+  </footer>
+
+  <!-- ---------- Modals (one for details, one for booking) ---------- -->
+  <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <strong id="modalTitle">Package Details</strong>
+        <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="modalImageArea"><img src="birthday.jpeg" alt=""></div>
+        <div id="modalDetails">
+          <h3 id="modalName">Birthday Parties</h3>
+          <p id="modalPrice" style="font-weight:700;color:#be0f3a;margin-bottom:8px">From ₹8,000</p>
+          <p id="modalText" style="color:#444">Full description goes here.</p>
+          <ul id="modalList" style="margin-top:10px;color:#555"></ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-sm btn-more" id="modalMore">More Info</button>
+        <button class="btn-sm btn-book" id="modalBook">Book Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="bookBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+      <div class="modal-header">
+        <strong id="bookTitle">Book Event</strong>
+        <button class="modal-close" id="bookClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" style="grid-template-columns:1fr;gap:12px;padding:18px 20px">
+        <div>
+          <h3 id="bookEventName">Birthday Parties</h3>
+          <p id="bookEventPrice" style="color:#be0f3a;font-weight:700">From ₹8,000</p>
+        </div>
+        <div>
+          <label class="sr-only">Name</label>
+          <input class="input" id="bk_name" placeholder="Your name">
+        </div>
+        <div class="form-row">
+          <div class="col"><input class="input" id="bk_email" placeholder="Email"></div>
+          <div class="col"><input class="input" id="bk_phone" placeholder="Phone"></div>
+        </div>
+        <div><input class="input" id="bk_date" type="date"></div>
+        <div><textarea class="input" id="bk_note" rows="4" placeholder="Special requests (optional)"></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-sm btn-more" id="bk_cancel">Cancel</button>
+        <button class="btn-sm btn-book" id="bk_submit">Confirm Booking</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  // stagger nav links on load
+  document.querySelectorAll('nav.nav a').forEach((a,i)=> setTimeout(()=> { a.style.opacity=1; a.style.transform='translateY(0)'; }, 80*(i+1)));
+
+  // header shrink + banner parallax
+  const header = document.getElementById('siteHeader');
+  const banner = document.querySelector('.banner');
+  window.addEventListener('scroll', ()=> {
+    const y = window.scrollY;
+    header.classList.toggle('shrink', y>30);
+    banner.style.transform = `translateY(${y*0.22}px) scale(1.02)`;
+  }, {passive:true});
+
+  // tabs filter
+  const tabs = document.querySelectorAll('.tab[data-cat]');
+  const menuGrid = document.getElementById('menuGrid');
+  const dishes = menuGrid.querySelectorAll('.dish');
+
+  tabs.forEach(tab=>{
+    tab.addEventListener('click', ()=> {
+      tabs.forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      const cat = tab.dataset.cat;
+      dishes.forEach(d=>{
+        if(cat==='all' || d.dataset.cat===cat) { d.style.display='flex'; d.style.opacity=0; setTimeout(()=> d.style.opacity=1,60) }
+        else d.style.display='none';
+      });
+    });
+    // keyboard accessible activation
+    tab.addEventListener('keydown', (e)=> { if(e.key==='Enter' || e.key===' ') tab.click(); });
+  });
+
+  // veg / non-veg quick filters
+  document.getElementById('filterVeg').addEventListener('click', ()=> {
+    dishes.forEach(d=> d.style.display = (d.dataset.type==='veg') ? 'flex' : 'none');
+  });
+  document.getElementById('filterNonVeg').addEventListener('click', ()=> {
+    dishes.forEach(d=> d.style.display = (d.dataset.type==='nonveg') ? 'flex' : 'none');
+  });
+
+  // Event cards interactivity: show more + book
+  const eventGrid = document.getElementById('eventGrid');
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalClose = document.getElementById('modalClose');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalName = document.getElementById('modalName');
+  const modalPrice = document.getElementById('modalPrice');
+  const modalText = document.getElementById('modalText');
+  const modalList = document.getElementById('modalList');
+  const modalImageArea = document.getElementById('modalImageArea');
+
+  const bookBackdrop = document.getElementById('bookBackdrop');
+  const bookClose = document.getElementById('bookClose');
+  const bookEventName = document.getElementById('bookEventName');
+  const bookEventPrice = document.getElementById('bookEventPrice');
+
+  // helpers to open/close modals
+  function openModal(dataObj){
+    modalName.textContent = dataObj.title;
+    modalPrice.textContent = dataObj.price;
+    modalText.textContent = dataObj.details;
+    modalList.innerHTML = '';
+    if(dataObj.capacity) { const li=document.createElement('li'); li.textContent='Capacity: '+dataObj.capacity; modalList.appendChild(li); }
+    modalImageArea.innerHTML = `<img src="${dataObj.image}" alt="${dataObj.title}">`;
+    modalBackdrop.classList.add('show');
+  }
+  function closeModal(){ modalBackdrop.classList.remove('show'); }
+
+  function openBookModal(dataObj){
+    bookEventName.textContent = dataObj.title;
+    bookEventPrice.textContent = dataObj.price;
+    bookBackdrop.classList.add('show');
+  }
+  function closeBookModal(){ bookBackdrop.classList.remove('show'); }
+
+  // event delegation for grid
+  eventGrid.addEventListener('click', (e)=>{
+    const btn = e.target.closest('button');
+    if(!btn) return;
+    const card = btn.closest('.event-card');
+    if(!card) return;
+    const dataStr = card.getAttribute('data-event');
+    let dataObj;
+    try{ dataObj = JSON.parse(dataStr); } catch(err){ console.error('invalid data-event', err); return; }
+
+    if(btn.dataset.action === 'more'){
+      openModal(dataObj);
+    } else if(btn.dataset.action === 'book'){
+      openBookModal(dataObj);
+    }
+  });
+
+  modalClose.addEventListener('click', closeModal);
+  modalBackdrop.addEventListener('click', (e)=> { if(e.target===modalBackdrop) closeModal(); });
+
+  bookClose.addEventListener('click', closeBookModal);
+  bookBackdrop.addEventListener('click', (e)=> { if(e.target===bookBackdrop) closeBookModal(); });
+
+  // modal footer actions
+  document.getElementById('modalBook').addEventListener('click', ()=>{
+    // grab current modal name/price to prefill booking
+    openBookModal({ title: modalName.textContent, price: modalPrice.textContent });
+    closeModal();
+  });
+
+  // booking form submit demo
+  document.getElementById('bk_submit').addEventListener('click', ()=>{
+    const name = document.getElementById('bk_name').value.trim();
+    const phone = document.getElementById('bk_phone').value.trim();
+    const date = document.getElementById('bk_date').value;
+    if(!name || !phone || !date){ alert('Please provide name, phone and date.'); return; }
+    // demo: show success, close modal
+    alert('Booking request sent. We will contact you shortly.');
+    closeBookModal();
+    // clear inputs
+    ['bk_name','bk_email','bk_phone','bk_date','bk_note'].forEach(id => { const el = document.getElementById(id); if(el) el.value=''; });
+  });
+
+  // Top book button opens generic book modal
+  document.getElementById('topBookBtn').addEventListener('click', ()=> openBookModal({ title:'Custom Booking', price:'Contact us for pricing' }));
+
+  // Add ripple on small buttons
+  document.addEventListener('click', (e)=> {
+    const bb = e.target.closest('.btn-more, .btn-book, .btn-sm');
+    if(!bb) return;
+    const rect = bb.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    bb.style.setProperty('--x', x+'px');
+    bb.style.setProperty('--y', y+'px');
+  });
+
+  // Accessibility: close on ESC
+  window.addEventListener('keydown', (e)=> {
+    if(e.key==='Escape'){ closeModal(); closeBookModal(); }
+  });
+
+  // Add explainatory tooltips (small) for cards when hovered (pure CSS via title attribute usually)
+  // No extra JS necessary
+
+})();
+</script>
+</body>
+</html>

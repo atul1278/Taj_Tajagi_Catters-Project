@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us – Taj Taazagi Catters</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:"Poppins",sans-serif;
+    }
+
+    body{
+        background:#fdfdfd;
+        overflow-x:hidden;
+        animation: pageFade 0.8s ease;
+    }
+
+    @keyframes pageFade{
+        from{opacity:0;}
+        to{opacity:1;}
+    }
+
+    /* Decorative Blobs */
+    .blob{
+        position:absolute;
+        border-radius:50%;
+        filter:blur(60px);
+        opacity:0.28;
+        animation: blobFloat 10s infinite ease-in-out;
+        z-index:-1;
+    }
+
+    .blob1{ width:300px;height:300px; background:#ffecb3; top:10%; left:5%; animation-delay:0s;}
+    .blob2{ width:280px;height:280px; background:#ffd180; bottom:15%; right:8%; animation-delay:3s;}
+    .blob3{ width:250px;height:250px; background:#ffe082; top:40%; right:25%; animation-delay:6s;}
+
+    @keyframes blobFloat{
+        0%{transform:translateY(0px) scale(1);}
+        50%{transform:translateY(-40px) scale(1.1);}
+        100%{transform:translateY(0px) scale(1);}
+    }
+
+    /* Header Section */
+    header{
+        text-align:center;
+        padding:80px 20px;
+        opacity:0;
+        animation: slideDown 1s ease forwards;
+    }
+
+    @keyframes slideDown{
+        from{opacity:0; transform:translateY(-40px);}
+        to{opacity:1; transform:translateY(0);}
+    }
+
+    header h1{
+        font-size:3rem;
+        font-weight:700;
+        color:#333;
+        position:relative;
+        overflow:hidden;
+        display:inline-block;
+    }
+
+    /* Gold Shimmer */
+    header h1::after{
+        content:"";
+        position:absolute;
+        top:0;
+        left:-100%;
+        width:100%;
+        height:100%;
+        background:linear-gradient(120deg, transparent, rgba(255,205,100,0.5), transparent);
+        animation: shimmer 2.8s infinite;
+    }
+
+    @keyframes shimmer{
+        0%{left:-100%;}
+        50%{left:120%;}
+        100%{left:120%;}
+    }
+
+    header p{
+        margin-top:12px;
+        color:#666;
+        font-size:1.1rem;
+        animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn{
+        from{opacity:0;}
+        to{opacity:1;}
+    }
+
+
+    /* Wrapper */
+    .contact-wrapper{
+        max-width:1150px;
+        width:90%;
+        margin:auto;
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:40px;
+        margin-bottom:50px;
+    }
+
+    /* Contact Card */
+    .contact-box{
+        background:#ffffff;
+        padding:35px;
+        border-radius:18px;
+        box-shadow:0 15px 35px rgba(0,0,0,0.08);
+        opacity:0;
+        transform:translateY(40px);
+        transition:0.9s ease;
+    }
+
+    .left { animation-delay:0.2s; }
+    .right { animation-delay:0.4s; }
+
+    .show{
+        opacity:1 !important;
+        transform:translateY(0) !important;
+    }
+
+    .contact-box h2{
+        font-size:27px;
+        margin-bottom:18px;
+        color:#222;
+        font-weight:600;
+    }
+
+    /* Input Group */
+    .input-group{
+        margin-bottom:22px;
+        position:relative;
+    }
+
+    .input-group input,
+    .input-group textarea{
+        width:100%;
+        padding:14px;
+        padding-top:20px;
+        border-radius:12px;
+        border:1px solid #ddd;
+        font-size:15px;
+        transition:0.3s;
+        background:#fafafa;
+    }
+
+    /* Floating Labels */
+    .input-group label{
+        position:absolute;
+        top:14px;
+        left:16px;
+        color:#777;
+        font-size:15px;
+        pointer-events:none;
+        transition:0.3s ease;
+    }
+
+    .input-group input:focus + label,
+    .input-group textarea:focus + label,
+    .input-group input:not(:placeholder-shown) + label,
+    .input-group textarea:not(:placeholder-shown) + label{
+        top:-6px;
+        left:10px;
+        background:#fff;
+        padding:0px 6px;
+        font-size:12px;
+        color:#e6a500;
+    }
+
+    /* Focus Effects */
+    .input-group input:focus,
+    .input-group textarea:focus{
+        border-color:#ffc048;
+        box-shadow:0 0 10px rgba(255,193,7,0.25);
+        background:white;
+    }
+
+    textarea{ height:140px; resize:none; }
+
+    /* Button */
+    .btn{
+        width:100%;
+        background:#ffc048;
+        border:none;
+        padding:14px;
+        border-radius:14px;
+        font-size:17px;
+        cursor:pointer;
+        font-weight:600;
+        color:#333;
+        position:relative;
+        overflow:hidden;
+        transition:0.3s;
+    }
+
+    /* Button Hover */
+    .btn:hover{
+        transform:translateY(-3px);
+        box-shadow:0 10px 20px rgba(255,193,7,0.35);
+    }
+
+    /* Ripple Effect */
+    .btn::after{
+        content:"";
+        position:absolute;
+        width:0;
+        height:0;
+        background:rgba(255,255,255,0.6);
+        border-radius:50%;
+        transform:translate(-50%,-50%);
+        top:var(--y);
+        left:var(--x);
+        opacity:0;
+        transition:0.6s;
+    }
+
+    .btn:active::after{
+        width:200px;
+        height:200px;
+        opacity:1;
+    }
+
+    /* Info Items */
+    .info-item{
+        margin-top:25px;
+        padding-left:14px;
+        border-left:4px solid #ffc048;
+    }
+
+    .info-item h3{ font-size:18px; margin-bottom:4px; color:#222; }
+    .info-item p{ color:#555; font-size:15px; }
+
+    /* Map Container */
+    .map-container{
+        width:90%;
+        max-width:1150px;
+        margin:40px auto 70px;
+        text-align:center;
+        opacity:0;
+        transform:translateY(40px);
+        transition:0.9s ease;
+    }
+
+    .map-container.show{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+    .map-container h2{
+        font-size:26px;
+        font-weight:600;
+        margin-bottom:15px;
+        color:#222;
+        border-left:4px solid #ffc048;
+        padding-left:10px;
+        display:inline-block;
+        margin-bottom:20px;
+    }
+
+    .map-box{
+        width:100%;
+        height:400px;
+        border-radius:18px;
+        overflow:hidden;
+        box-shadow:0 15px 40px rgba(0,0,0,0.15);
+        background:#f3f3f3;
+    }
+
+    .map-box iframe{
+        width:100%;
+        height:100%;
+        border:none;
+    }
+
+    /* Responsive */
+    @media(max-width:900px){
+        .contact-wrapper{
+            grid-template-columns:1fr;
+        }
+        header h1{ font-size:2.4rem; }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Decorative Blobs -->
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<header>
+    <h1>Get In Touch</h1>
+    <p>We’re here to assist you with all your catering needs</p>
+</header>
+
+<section class="contact-wrapper">
+
+    <!-- Contact Form -->
+    <div class="contact-box left">
+        <h2>Send Us a Message</h2>
+
+        <div class="input-group">
+            <input type="text" placeholder=" " required>
+            <label>Your Name</label>
+        </div>
+
+        <div class="input-group">
+            <input type="email" placeholder=" " required>
+            <label>Email Address</label>
+        </div>
+
+        <div class="input-group">
+            <input type="text" placeholder=" " required>
+            <label>Phone Number</label>
+        </div>
+
+        <div class="input-group">
+            <textarea placeholder=" " required></textarea>
+            <label>Your Message</label>
+        </div>
+
+        <button class="btn" id="sendBtn">Send Message</button>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="contact-box right">
+        <h2>Contact Information</h2>
+
+        <div class="info-item">
+            <h3>Address</h3>
+            <p>Taj Taazagi Catters, Main Road, Patna, Bihar, India</p>
+        </div>
+
+        <div class="info-item">
+            <h3>Phone</h3>
+            <p>+91 9876543210</p>
+        </div>
+
+        <div class="info-item">
+            <h3>Email</h3>
+            <p>info@tajtaazagicatters.com</p>
+        </div>
+    </div>
+</section>
+
+<!-- Google Map Box -->
+<div class="map-container">
+    <h2>Find Us on Map</h2>
+    <div class="map-box">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3650.315399568353!2d85.13030247443855!3d25.361993577602343!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ed584d2f4a2a1f%3A0x7e8b2edbbf5c1b71!2sPatna%2C%20Bihar%2C%20India!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin">
+        </iframe>
+    </div>
+</div>
+
+<script>
+    /* Reveal Animation */
+    const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+            if(entry.isIntersecting){
+                entry.target.classList.add("show");
+            }
+        });
+    });
+
+    document.querySelectorAll(".contact-box").forEach(el=>observer.observe(el));
+    observer.observe(document.querySelector(".map-container"));
+
+    /* Button Ripple */
+    const btn = document.getElementById("sendBtn");
+    btn.addEventListener("click",function(e){
+        const x = e.pageX - btn.offsetLeft;
+        const y = e.pageY - btn.offsetTop;
+        btn.style.setProperty("--x", x + "px");
+        btn.style.setProperty("--y", y + "px");
+        alert("Message sent! We will get back to you soon.");
+    });
+</script>
+
+</body>
+</html>

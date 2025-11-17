@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blog - Taj Taazagi Catters</title>
+  <meta name="description" content="Taj Taazagi Catters — tips, seasonal menus, buffet secrets and more for weddings, corporate & outdoor events." />
+  <meta property="og:title" content="Taj Taazagi Catters Blog" />
+  <meta property="og:description" content="Catering tips, seasonal menus, and event food inspiration." />
+  <meta property="og:image" content="about_background.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- JSON-LD Blog Homepage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Taj Taazagi Catters Blog",
+    "description": "Catering tips, seasonal menus and behind-the-scenes at Taj Taazagi Catters",
+    "publisher": {"@type":"Organization","name":"Taj Taazagi Catters"}
+  }
+  </script>
+
+  <style>
+    /* === CSS VARIABLES & RESET === */
+    :root{
+      --bg:#ffffff; --muted:#666; --dark:#111; --card:#fff; --primary:#be0f3a; --glass:rgba(255,255,255,0.88);
+      --maxw:1200px; --radius:12px; --shadow:0 10px 28px rgba(0,0,0,0.06);
+    }
+    [data-theme="dark"]{ --bg:#0b0b0c; --muted:#bdbdbd; --dark:#fff; --card:#0f1112; --glass:rgba(10,10,12,0.7); }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:"Poppins",system-ui,Segoe UI,Roboto,Arial; background:linear-gradient(#fbfbfb,#ffffff); color:var(--dark); -webkit-font-smoothing:antialiased; overflow-x:hidden}
+    a{color:inherit}
+
+    /* === HEADER === */
+    header{position:fixed;top:0;left:0;right:0;padding:14px 6%;display:flex;justify-content:space-between;align-items:center;z-index:1200;backdrop-filter:blur(6px);background:var(--glass);transition:all .25s}
+    header.shrink{padding:8px 6%;box-shadow:0 6px 20px rgba(0,0,0,0.08)}
+
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+    .brand .title{font-weight:700;font-size:18px}
+
+    nav.nav{display:flex;gap:8px;align-items:center}
+    nav.nav a{margin-left:14px;text-decoration:none;color:var(--dark);font-weight:500;opacity:0;transform:translateY(8px);transition:all .35s}
+    .book-btn{background:var(--primary);color:#fff;padding:10px 18px;border-radius:30px;text-decoration:none}
+
+    /* === BANNER === */
+    .banner-wrap{height:360px;margin-top:90px;position:relative;overflow:hidden}
+    .banner{position:absolute;inset:0;background:url('assets/about_background.jpeg') center/cover no-repeat;transform:scale(1.02);transition:transform .25s}
+    .banner-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.28),rgba(0,0,0,0.28));display:flex;align-items:center;justify-content:center;color:#fff;text-align:center}
+    .banner-overlay h1{font-size:42px;font-weight:800;letter-spacing:-1px;margin:0;opacity:0;transform:translateY(30px);animation:slideUp .8s forwards .2s}
+    @keyframes slideUp{to{opacity:1;transform:translateY(0)}}
+
+    /* === LAYOUT === */
+    .container{max-width:var(--maxw);margin:0 auto;padding:48px 6%}
+    .layout{display:grid;grid-template-columns:2fr 1fr;gap:32px;align-items:start}
+
+    /* === SEARCH BAR & CONTROLS === */
+    .top-controls{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+    .search{flex:1;display:flex;gap:8px}
+    .search input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #e8e8e8}
+    .controls {display:flex;gap:8px}
+    .chip{padding:8px 12px;border-radius:999px;border:1px solid #eee;background:transparent;cursor:pointer}
+
+    /* === ARTICLES GRID === */
+    .articles-list{display:grid;grid-template-columns:repeat(1,1fr);gap:20px}
+    @media(min-width:900px){.articles-list{grid-template-columns:1fr}}
+
+    .article{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:transform .28s,box-shadow .28s;opacity:0;transform:translateY(30px);}
+    .article.visible{opacity:1;transform:none}
+    .article:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 18px 40px rgba(0,0,0,0.12)}
+
+    .article .meta{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+    .badge{display:inline-block;background:var(--primary);color:#fff;padding:6px 12px;border-radius:999px;font-size:12px}
+    .article h3{font-size:20px;margin:6px 0}
+    .article p{color:var(--muted);line-height:1.6}
+
+    .thumb{width:100%;height:220px;border-radius:10px;overflow:hidden;position:relative;background:#f3f3f3}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* skeleton shimmer while image loads */
+    .skeleton{animation:shimmer 1.2s linear infinite;background:linear-gradient(90deg,#f6f6f6,#ececec,#f6f6f6);background-size:200% 100%}
+    @keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+
+    /* excerpt */
+    .excerpt{padding-top:10px}
+
+    /* === SIDEBAR === */
+    .sidebar{position:relative}
+    .sidebar .card{padding:18px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);margin-bottom:20px;position:relative;overflow:hidden}
+    .sidebar .card h4{margin-bottom:8px}
+    .sidebar .card ul{list-style:none;padding-left:0}
+    .sidebar .card li{padding:6px 0;color:var(--muted)}
+    .sidebar .card.sticky{position:sticky;top:92px}
+
+    /* Glowing cursor effect */
+    .sidebar .card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%), rgba(190,15,58,0.12), transparent 40%);opacity:0;transition:opacity .28s;pointer-events:none}
+    .sidebar .card:hover::before{opacity:1}
+
+    /* === PAGINATION / LOAD MORE === */
+    .load-more{display:flex;justify-content:center;margin-top:12px}
+    .btn{padding:10px 16px;border-radius:10px;border:1px solid #eee;background:#fff;cursor:pointer}
+    .btn.primary{background:var(--primary);color:#fff;border:none}
+
+    /* === MODAL === */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(4,4,6,0.5);z-index:1500;padding:22px}
+    .modal.open{display:flex}
+    .modal-card{max-width:900px;width:100%;background:var(--card);border-radius:12px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,0.5);overflow:auto;max-height:90vh}
+    .modal-card .close{float:right;cursor:pointer}
+
+    /* === BACK TO TOP + PROGRESS === */
+    .back-top{position:fixed;right:18px;bottom:18px;padding:10px;border-radius:10px;display:none;z-index:1400;background:var(--card);box-shadow:var(--shadow);cursor:pointer}
+    .back-top.show{display:block}
+
+    .progress{position:fixed;left:0;top:0;height:3px;background:var(--primary);width:0%;z-index:1600}
+
+    /* === DARK MODE SWITCH === */
+    .toggle{display:inline-flex;align-items:center;gap:8px;padding:6px;border-radius:999px;border:1px solid #eee}
+
+    /* === FOOTER === */
+    footer{padding:36px 6%;border-top:1px solid #eee;margin-top:20px}
+
+    /* Responsive tweaks */
+    @media(max-width:980px){
+      header{padding:10px 5%}
+      .banner-wrap{height:260px}
+      .layout{grid-template-columns:1fr;}
+      .sidebar .card.sticky{position:relative;top:auto}
+    }
+  </style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="brand">
+    <img src="https://tajtaazagicatters.com/assets/logoCircle-fP27se6m.png" alt="Taj Taazagi logo">
+    <div class="title">Taj Taazagi</div>
+  </div>
+
+  <nav class="nav" id="nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="menu.html">Menu</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="blog.html" style="color:var(--primary)">Blog</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div style="display:flex;gap:10px;align-items:center">
+    <div class="toggle" title="Toggle dark mode" id="themeToggle" role="button">🌙<span style="font-size:13px">Dark</span></div>
+    <a href="booking.html" class="book-btn">Book Now</a>
+  </div>
+</header>
+
+<!-- BANNER -->
+<section class="banner-wrap">
+  <div class="banner" aria-hidden="true"></div>
+  <div class="banner-overlay"><h1>Our Blog</h1></div>
+</section>
+
+<main class="container">
+  <div class="top-controls">
+    <div class="search">
+      <input type="search" id="searchInput" placeholder="Search blog posts, e.g. 'wedding', 'dessert'" aria-label="Search posts">
+      <button class="btn" id="clearSearch">Clear</button>
+    </div>
+    <div class="controls">
+      <button class="chip" data-filter="all">All</button>
+      <button class="chip" data-filter="wedding">Wedding</button>
+      <button class="chip" data-filter="outdoor">Outdoor</button>
+      <button class="chip" data-filter="desserts">Desserts</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <!-- LEFT: BLOG POSTS -->
+    <section>
+      <div class="articles-list" id="articlesList" aria-live="polite">
+        <!-- Articles will be injected here by JS -->
+      </div>
+
+      <div class="load-more">
+        <button class="btn primary" id="loadMore">Load more</button>
+      </div>
+    </section>
+
+    <!-- RIGHT: SIDEBAR -->
+    <aside class="sidebar">
+      <div class="card sticky">
+        <h4>Subscribe</h4>
+        <p>Get updates on new menus, offers & tips.</p>
+        <form id="subscribeForm">
+          <input type="email" id="subEmail" placeholder="Your email" required style="width:100%;padding:10px;margin-top:8px;border-radius:8px;border:1px solid #ddd">
+          <button class="book-btn" style="margin-top:10px;width:100%">Subscribe</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h4>Categories</h4>
+        <ul>
+          <li>Wedding Catering</li>
+          <li>Outdoor Events</li>
+          <li>Corporate Gatherings</li>
+          <li>Food Safety</li>
+          <li>Seasonal Menus</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Featured</h4>
+        <p style="color:var(--muted)">Check our top picks and seasonal recommendations.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div style="max-width:var(--maxw);margin:auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <div>© Taj Taazagi Catters</div>
+    <div style="color:var(--muted)">Follow us: Instagram • Facebook</div>
+  </div>
+</footer>
+
+<!-- MODAL PREVIEW -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="close" id="modalClose" aria-label="Close preview">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" title="Back to top">↑</button>
+
+<script>
+// ---------- Sample data: in a real site you'd fetch this from an API ----------
+const POSTS = [
+  {id:1,category:'Wedding',slug:'how-to-choose-perfect-wedding-menu',title:'How to Choose the Perfect Wedding Menu',excerpt:'Choose dishes that match your event theme and your guests’ preferences while maintaining an elegant food flow.',img:'assets/hotel.jpeg',date:'2025-10-01'},
+  {id:2,category:'Outdoor',slug:'5-tips-keep-food-fresh-outdoor',title:'5 Tips to Keep Food Fresh in Outdoor Events',excerpt:'Temperature control and proper storage are essential for maintaining flavor and food safety outdoors.',img:'assets/wedding_option.jpeg',date:'2025-09-08'},
+  {id:3,category:'Desserts',slug:'designing-dessert-tables',title:'Designing Dessert Tables That Impress',excerpt:'Create visually stunning dessert tables using height balance, color coordination, and smart placement.',img:'assets/outdoor_hotel.jpeg',date:'2025-08-18'},
+  {id:4,category:'Catering',slug:'secrets-behind-perfect-buffet-service',title:'The Secrets Behind Perfect Buffet Service',excerpt:'A well-organized buffet layout can make or break your event experience. Learn how professionals do it.',img:'assets/corporate_cattering.jpeg',date:'2025-11-16'},
+  {id:5,category:'Seasonal',slug:'trending-seasonal-dishes-2025',title:'Trending Seasonal Dishes for 2025',excerpt:'Seasonal produce can transform your catering menu. Discover this year’s most in-demand flavors.',img:'assets/golgappe.jpeg',date:'2025-11-16'},
+  {id:6,category:'Corporate',slug:'corporate-event-catering-dos-donts',title:'Corporate Event Catering: Do’s & Don’ts',excerpt:'Professional catering for corporate events requires precision timing and elegant presentation.',img:'assets/Hara_bhara_kebab.jpeg',date:'2025-07-12'},
+  {id:7,category:'Event Tips',slug:'how-many-dishes-should-you-include',title:'How Many Dishes Should You Include in a Menu?',excerpt:'The perfect number of dishes ensures variety without overwhelming your guests.',img:'assets/vadapaw.jpeg',date:'2025-06-05'},
+  {id:8,category:'Food Prep',slug:'inside-the-kitchen-prepping-for-large-events',title:'Inside the Kitchen: Prepping for Large Events',excerpt:'A behind-the-scenes look at how catering teams prepare for massive gatherings.',img:'assets/Noodles.jpeg',date:'2025-05-20'}
+];
+
+// --- DOM refs ---
+const articlesList = document.getElementById('articlesList');
+const loadMoreBtn = document.getElementById('loadMore');
+const searchInput = document.getElementById('searchInput');
+const clearSearch = document.getElementById('clearSearch');
+const chips = document.querySelectorAll('.chip');
+const modal = document.getElementById('modal');
+const modalContent = document.getElementById('modalContent');
+const modalClose = document.getElementById('modalClose');
+const backTop = document.getElementById('backTop');
+const progress = document.getElementById('progress');
+
+let currentIndex = 0; const PAGE_SIZE = 4; // initial
+let activeFilter = 'all';
+let theme = localStorage.getItem('theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+// set theme
+if(theme === 'dark') document.documentElement.setAttribute('data-theme','dark');
+
+// Header animation + nav reveal
+(function(){
+  const header = document.getElementById('header');
+  const navLinks = document.querySelectorAll('.nav a');
+  window.addEventListener('scroll', () => {
+    const sc = window.scrollY;
+    if(sc > 40) header.classList.add('shrink'); else header.classList.remove('shrink');
+    document.querySelector('.banner').style.transform = `translateY(${sc * 0.25}px) scale(1.03)`;
+
+    // progress
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docH ? (sc / docH) * 100 : 0;
+    progress.style.width = pct + '%';
+
+    // back to top
+    if(sc > 400) backTop.classList.add('show'); else backTop.classList.remove('show');
+  });
+  navLinks.forEach((a,i)=> setTimeout(()=>{a.style.opacity=1;a.style.transform='translateY(0)';}, 120*(i+1)));
+})();
+
+// render posts (paginated)
+function renderPosts(reset=false){
+  if(reset){ articlesList.innerHTML = ''; currentIndex = 0; }
+
+  const filtered = POSTS.filter(p => {
+    const byFilter = (activeFilter === 'all') || p.category.toLowerCase().includes(activeFilter);
+    const bySearch = searchInput.value.trim() === '' || p.title.toLowerCase().includes(searchInput.value.trim().toLowerCase()) || p.excerpt.toLowerCase().includes(searchInput.value.trim().toLowerCase());
+    return byFilter && bySearch;
+  });
+
+  const page = filtered.slice(currentIndex, currentIndex + PAGE_SIZE);
+  page.forEach(p => {
+    const article = document.createElement('article');
+    article.className = 'article';
+    article.tabIndex = 0;
+    article.innerHTML = `
+      <div class="meta">
+        <span class="badge">${p.category}</span>
+        <small style="color:var(--muted);margin-left:auto">${p.date}</small>
+      </div>
+      <div class="thumb">
+        <div class="skeleton" style="height:100%"></div>
+        <img src="${p.img}" alt="${p.title}" loading="lazy" decoding="async">
+      </div>
+      <div class="excerpt">
+        <h3>${p.title}</h3>
+        <p>${p.excerpt}</p>
+      </div>
+    `;
+
+    // click opens modal preview
+    article.addEventListener('click', () => openPreview(p));
+
+    // image load handling to remove skeleton
+    const img = article.querySelector('img');
+    const skeleton = article.querySelector('.skeleton');
+    img.addEventListener('load', ()=>{ skeleton.remove(); });
+    img.addEventListener('error', ()=>{ skeleton.style.background='#eee'; img.style.display='none'; });
+
+    articlesList.appendChild(article);
+
+    // reveal with intersection observer
+    requestAnimationFrame(()=>{ setTimeout(()=>{ article.classList.add('visible'); }, 40); });
+  });
+
+  currentIndex += page.length;
+
+  // manage button
+  const filteredCount = filtered.length;
+  if(currentIndex >= filteredCount){ loadMoreBtn.style.display = 'none'; }
+  else{ loadMoreBtn.style.display = 'inline-block'; }
+
+  if(filteredCount === 0){ articlesList.innerHTML = '<p style="color:var(--muted)">No posts found.</p>'; loadMoreBtn.style.display = 'none'; }
+}
+
+// initial render
+renderPosts(true);
+
+// load more
+loadMoreBtn.addEventListener('click', ()=> renderPosts(false));
+
+// search
+searchInput.addEventListener('input', ()=>{ renderPosts(true); });
+clearSearch.addEventListener('click', ()=>{ searchInput.value=''; renderPosts(true); });
+
+// chips
+chips.forEach(c => c.addEventListener('click', ()=>{
+  chips.forEach(x=>x.classList.remove('active'));
+  c.classList.add('active');
+  activeFilter = c.dataset.filter;
+  renderPosts(true);
+}));
+
+// modal
+function openPreview(post){
+  modalContent.innerHTML = `
+    <h2>${post.title}</h2>
+    <p style="color:var(--muted)">${post.date} • ${post.category}</p>
+    <div style="margin-top:12px;border-radius:10px;overflow:hidden;height:300px;background:#f3f3f3">
+      <img src="${post.img}" alt="${post.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+    </div>
+    <div style="margin-top:12px;color:var(--muted);line-height:1.8">
+      <p>${post.excerpt} — (This is a preview. For the full article please visit the individual article page.)</p>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end">
+      <a href="${post.slug}.html" class="btn">Read full article</a>
+      <button class="btn primary" onclick="closeModal()">Close</button>
+    </div>
+  `;
+  modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+}
+function closeModal(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
+modalClose.addEventListener('click', closeModal);
+modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+
+// back to top
+backTop.addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+
+// subscription (demo placeholder)
+document.getElementById('subscribeForm').addEventListener('submit', (e)=>{
+  e.preventDefault(); const email = document.getElementById('subEmail').value;
+  // Replace the following with real API call (Mailchimp / SendGrid / backend endpoint)
+  alert('Thanks! ' + email + ' has been subscribed (demo).');
+  e.target.reset();
+});
+
+// keyboard accessibility: open first article with Enter when focused
+articlesList.addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ e.target.click(); } });
+
+// theme toggle
+const themeToggle = document.getElementById('themeToggle');
+themeToggle.addEventListener('click', ()=>{
+  if(document.documentElement.getAttribute('data-theme') === 'dark'){ document.documentElement.removeAttribute('data-theme'); localStorage.setItem('theme','light'); }
+  else{ document.documentElement.setAttribute('data-theme','dark'); localStorage.setItem('theme','dark'); }
+});
+
+// glowing cursor movement for sidebar
+document.querySelectorAll('.sidebar .card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    card.style.setProperty('--x', `${x}px`);
+    card.style.setProperty('--y', `${y}px`);
+  });
+});
+
+// keyboard ESC to close modal
+document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+
+// accessibility: focus trap inside modal (simple)
+modal.addEventListener('keydown', (e)=>{
+  if(e.key === 'Tab'){
+    const focusable = modal.querySelectorAll('a,button,input');
+    if(focusable.length === 0) return;
+    const first = focusable[0]; const last = focusable[focusable.length-1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+});
+
+// small optimization: prefetch first article (improve perception)
+if(POSTS[0]){
+  const l = document.createElement('link'); l.rel='prefetch'; l.href = POSTS[0].img; document.head.appendChild(l);
+}
+
+</script>
+
+</body>
+</html>

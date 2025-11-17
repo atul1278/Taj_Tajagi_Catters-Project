@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gallery - Taj Taazagi Catters</title>
+  <style>
+    /* Reset + base */
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --accent:#be0f3a;
+      --bg:#fff;
+      --text:#222;
+      --muted:rgba(0,0,0,0.56);
+      --card-shadow:0 12px 30px rgba(0,0,0,0.06);
+    }
+    html,body{height:100%}
+    body{font-family:"Poppins",system-ui,Roboto,Arial;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+
+    /* Header */
+    header{position:fixed;left:0;right:0;top:0;padding:12px 6%;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(255,255,255,0.92),rgba(255,255,255,0.78));z-index:1000;backdrop-filter:blur(6px);transition:all .22s}
+    header.shrink{padding:8px 6%;box-shadow:0 6px 20px rgba(0,0,0,0.06)}
+    .logo{display:flex;gap:12px;align-items:center;font-weight:700}
+    .logo img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+    .nav{display:flex;gap:14px;align-items:center}
+    .nav a{color:var(--muted);text-decoration:none}
+    .book-btn{background:var(--accent);padding:10px 18px;border-radius:28px;color:#fff;text-decoration:none}
+
+    /* Banner */
+    .banner-wrap{height:260px;margin-top:88px;position:relative;overflow:hidden}
+    .banner{position:absolute;inset:0;background-image:url('assets/about_background.jpeg');background-size:cover;background-position:center;transition:transform .12s}
+    .banner-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.28),rgba(0,0,0,0.44));display:flex;align-items:center;justify-content:center;color:#fff}
+    .banner h1{font-size:34px;font-weight:800}
+
+    /* Layout */
+    .wrap{max-width:1200px;margin:0 auto;padding:36px 6%}
+    .toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{background:#f5f5f5;padding:8px 12px;border-radius:999px;border:0;cursor:pointer;font-weight:600}
+    .btn[aria-pressed="true"]{background:linear-gradient(90deg,var(--accent),#ff6a84);color:#fff;box-shadow:0 8px 22px rgba(190,15,58,0.18)}
+    .search{display:flex;gap:8px;align-items:center}
+    .search input{padding:8px 12px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)}
+
+    /* Masonry using CSS columns */
+    .masonry{column-gap:14px}
+    .masonry .thumb{display:inline-block;width:100%;margin:0 0 14px;border-radius:12px;overflow:hidden;position:relative;background:#f8f8f8;vertical-align:top;cursor:pointer;box-shadow:var(--card-shadow);transition:transform .36s,box-shadow .36s}
+    .thumb img{width:100%;height:auto;display:block;object-fit:cover;transform:scale(1);transition:transform .7s,filter .45s,opacity .45s}
+    .thumb:hover{transform:translateY(-6px)}
+    .thumb:hover img{transform:scale(1.04)}
+
+    /* Overlay on hover */
+    .meta{position:absolute;left:0;right:0;bottom:0;padding:12px;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.46));color:#fff;opacity:0;transform:translateY(8px);transition:all .28s}
+    .thumb:hover .meta{opacity:1;transform:translateY(0)}
+
+    /* blurred placeholder technique */
+    .thumb .placeholder{position:absolute;inset:0;filter:blur(12px);transform:scale(1.08);opacity:1;transition:opacity .45s}
+    .thumb img.loaded + .placeholder{opacity:0}
+
+    /* Parallax on mouse move */
+    .thumb[data-parallax="true"] img{transition:transform .5s}
+
+    /* Sticky sidebar */
+    .layout{display:grid;grid-template-columns:220px 1fr;gap:20px}
+    .sidebar{position:sticky;top:96px;height:calc(100vh - 120px);align-self:start;padding:12px;border-radius:12px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,0.04)}
+    .sidebar h4{margin-bottom:10px}
+    .category-list{display:flex;flex-direction:column;gap:8px}
+
+    /* Lightbox */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.86);display:none;align-items:center;justify-content:center;z-index:2000;padding:20px}
+    .lb-inner{position:relative;max-width:1100px;width:100%;display:flex;flex-direction:column;gap:12px;align-items:center}
+    .lb-img{max-width:100%;max-height:78vh;border-radius:10px;display:block}
+    .lb-close{position:absolute;right:18px;top:14px;color:#fff;font-size:28px;cursor:pointer}
+    .lb-controls{position:absolute;left:14px;right:14px;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;pointer-events:none}
+    .lb-controls button{pointer-events:auto;background:rgba(0,0,0,0.36);border:0;padding:10px 14px;color:#fff;border-radius:8px;cursor:pointer}
+    .lb-caption{color:#fff;font-weight:600}
+    .lb-actions{display:flex;gap:8px}
+
+    /* Responsive behavior for masonry columns */
+    @media(min-width:1100px){.masonry{column-count:4}}
+    @media(max-width:1100px){.masonry{column-count:3}}
+    @media(max-width:780px){.masonry{column-count:2}.layout{grid-template-columns:1fr;}.sidebar{position:relative;height:auto;top:unset}}
+    @media(max-width:480px){.masonry{column-count:1}}
+
+    /* Dark mode */
+    body.dark{--bg:#0b0b0d;--text:#f2f2f2;--muted:rgba(255,255,255,0.78);background:var(--bg)}
+    body.dark .sidebar{background:#0f0f10}
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .kbd{background:#f0f0f0;padding:4px 8px;border-radius:6px;font-weight:700}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="https://tajtaazagicatters.com/assets/logoCircle-fP27se6m.png" alt="logo">
+      <div>Taj Taazagi</div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="menu.html">Menu</a>
+      <a href="gallery.html" style="color:var(--accent)">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:12px">
+      <button id="dmToggle" class="btn" title="Toggle dark mode">🌙</button>
+      <a href="booking.html" class="book-btn">Book Now</a>
+    </div>
+  </header>
+
+  <section class="banner-wrap">
+    <div class="banner"></div>
+    <div class="banner-overlay">
+      <h1>Our Gallery</h1>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <div class="filters" role="tablist" aria-label="gallery filters">
+        <button class="btn" data-filter="all" aria-pressed="true">All</button>
+        <button class="btn" data-filter="veg">Veg</button>
+        <button class="btn" data-filter="non-veg">Non-Veg</button>
+        <button class="btn" data-filter="dessert">Desserts</button>
+        <button class="btn" data-filter="starters">Starters</button>
+      </div>
+
+      <div class="search">
+        <input id="search" placeholder="Search dish name..." aria-label="search dishes">
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="categories">
+        <h4>Categories</h4>
+        <div class="category-list">
+          <button class="btn" data-filter="all" aria-pressed="true">All</button>
+          <button class="btn" data-filter="veg">Veg</button>
+          <button class="btn" data-filter="non-veg">Non-Veg</button>
+          <button class="btn" data-filter="dessert">Desserts</button>
+          <button class="btn" data-filter="starters">Starters</button>
+        </div>
+
+        <hr style="margin:12px 0;border:none;border-top:1px solid rgba(0,0,0,0.06)">
+        <div class="muted">Tip: use <span class="kbd">←</span> <span class="kbd">→</span> to navigate, <span class="kbd">Esc</span> to close</div>
+      </aside>
+
+      <section style="min-height:60vh">
+        <div id="masonry" class="masonry" aria-live="polite">
+          <!-- Thumbnails: add data-title and data-category for filtering + data-full for large image -->
+
+          <div class="thumb" data-title="Gulab Jamun" data-category="dessert" data-parallax="true">
+            <img loading="lazy" src="assets/gulab_jamun.jpeg" alt="Gulab Jamun" data-full="gulab_jamun.jpeg">
+            <div class="placeholder"></div>
+            <div class="meta"><div>Gulab Jamun • Desserts</div></div>
+          </div>
+
+          <div class="thumb" data-title="Grilled Paneer Tikka" data-category="veg" data-parallax="true">
+            <img loading="lazy" src="assets/grilled_paneer_tikka.jpeg" alt="Grilled Paneer Tikka" data-full="grilled_paneer_tikka.jpeg">
+            <div class="placeholder"></div>
+            <div class="meta"><div>Grilled Paneer Tikka • Veg</div></div>
+          </div>
+
+          <div class="thumb" data-title="Hara Bhara Kebab" data-category="veg" data-parallax="true">
+            <img loading="lazy" src="assets/Hara_bhara_kebab.jpeg" alt="Hara Bhara Kebab" data-full="Hara_bhara_kebab.jpeg">
+            <div class="placeholder"></div>
+            <div class="meta"><div>Hara Bhara Kebab • Starters</div></div>
+          </div>
+
+          <div class="thumb" data-title="Hyderabadi Biryani" data-category="non-veg" data-parallax="true">
+            <img loading="lazy" src="assets/Hyderabadi_Biryani.jpeg" alt="Hyderabadi Biryani" data-full="Hyderabadi_Biryani.jpeg">
+            <div class="placeholder"></div>
+            <div class="meta"><div>Hyderabadi Biryani • Non-Veg</div></div>
+          </div>
+
+          <div class="thumb" data-title="Noodles" data-category="veg" data-parallax="true">
+            <img loading="lazy" src="assets/Noodles.jpeg" alt="Noodles" data-full="Noodles.jpeg">
+            <div class="placeholder"></div>
+            <div class="meta"><div>Noodles • Veg</div></div>
+          </div>
+
+          <div class="thumb" data-title="Paratha" data-category="veg" data-parallax="true">
+            <img loading="lazy" src="assets/paratha.jpeg" alt="Paratha" data-full="paratha.jpeg">
+            <div class="placeholder"></div>
+            <div class="meta"><div>Paratha • Veg</div></div>
+          </div>
+
+          <div class="thumb" data-title="Pizza" data-category="non-veg" data-parallax="true">
+            <img loading="lazy" src="assets/pizza.jpeg" alt="Pizza" data-full="pizza.jpeg">
+            <div class="placeholder"></div>
+            <div class="meta"><div>Pizza • Non-Veg</div></div>
+          </div>
+
+          <div class="thumb" data-title="Samosa" data-category="starters" data-parallax="true">
+            <img loading="lazy" src="assets/samosa.jpeg" alt="Samosa" data-full="samosa.jpeg">
+            <div class="placeholder"></div>
+            <div class="meta"><div>Samosa • Starters</div></div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lb-inner" role="dialog" aria-modal="true">
+      <div class="lb-close" id="lbClose">✕</div>
+      <div class="lb-controls">
+        <button id="prevBtn" aria-label="previous">◀</button>
+        <button id="nextBtn" aria-label="next">▶</button>
+      </div>
+      <img id="lbImg" class="lb-img" src="" alt="expanded">
+      <div class="lb-caption" id="lbCaption"></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="fullscreenBtn" class="btn">⛶ Fullscreen</button>
+        <a id="downloadBtn" class="btn" download>Download</a>
+      </div>
+    </div>
+  </div>
+
+  <footer style="padding:36px 6%;border-top:1px solid rgba(0,0,0,0.04);margin-top:24px">
+    <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between">
+      <div>© Taj Taazagi</div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      // header shrink + banner parallax
+      const header = document.querySelector('header');
+      const banner = document.querySelector('.banner');
+      window.addEventListener('scroll', ()=>{
+        const sc = window.scrollY || window.pageYOffset;
+        header.classList.toggle('shrink', sc>40);
+        banner.style.transform = `translateY(${sc * 0.18}px) scale(1.02)`;
+      }, {passive:true});
+
+      // Dark mode toggle
+      const dmBtn = document.getElementById('dmToggle');
+      const prefer = localStorage.getItem('tt-dark');
+      if(prefer === '1') document.body.classList.add('dark');
+      dmBtn.addEventListener('click', ()=>{
+        document.body.classList.toggle('dark');
+        localStorage.setItem('tt-dark', document.body.classList.contains('dark') ? '1' : '0');
+      });
+
+      // thumbnails behavior: lazy loaded images -> detect loaded
+      const thumbs = Array.from(document.querySelectorAll('.thumb'));
+      thumbs.forEach((t, i) => {
+        const img = t.querySelector('img');
+        // when image finishes loading, add loaded class (remove blur placeholder)
+        if(img.complete) setTimeout(()=> img.classList.add('loaded'), 20);
+        img.addEventListener('load', ()=> img.classList.add('loaded'));
+
+        // small parallax effect on mousemove
+        if(t.dataset.parallax === 'true'){
+          t.addEventListener('mousemove', (e)=>{
+            const r = t.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            img.style.transform = `translate(${px * 6}px, ${py * 6}px) scale(1.03)`;
+          });
+          t.addEventListener('mouseleave', ()=>{ img.style.transform = ''; });
+        }
+
+        // click opens lightbox
+        t.addEventListener('click', ()=> openLightbox(i));
+      });
+
+      // build flat list of image data for lightbox navigation
+      const imageList = thumbs.map(t => ({
+        full: t.querySelector('img').dataset.full || t.querySelector('img').src,
+        title: t.dataset.title || t.querySelector('img').alt || '',
+        el: t
+      }));
+
+      // filter + search
+      const filterBtns = document.querySelectorAll('[data-filter]');
+      const searchInput = document.getElementById('search');
+
+      function applyFilter(cat, search){
+        thumbs.forEach(t => {
+          const c = t.dataset.category || 'all';
+          const title = (t.dataset.title||'').toLowerCase();
+          const matchCat = (cat === 'all' || c === cat);
+          const matchSearch = (!search || title.indexOf(search) !== -1);
+          t.style.display = (matchCat && matchSearch) ? 'inline-block' : 'none';
+        });
+      }
+
+      document.querySelectorAll('.filters .btn').forEach(b => b.addEventListener('click', (e)=>{
+        document.querySelectorAll('.filters .btn').forEach(x=>x.setAttribute('aria-pressed','false'));
+        e.currentTarget.setAttribute('aria-pressed','true');
+        const cat = e.currentTarget.dataset.filter;
+        applyFilter(cat, (searchInput.value||'').toLowerCase());
+      }));
+
+      document.querySelectorAll('.sidebar .btn').forEach(b => b.addEventListener('click', (e)=>{
+        document.querySelectorAll('.sidebar .btn').forEach(x=>x.setAttribute('aria-pressed','false'));
+        e.currentTarget.setAttribute('aria-pressed','true');
+        // sync toolbar filters
+        const cat = e.currentTarget.dataset.filter;
+        document.querySelectorAll('.filters .btn').forEach(x=> x.dataset.filter === cat ? x.setAttribute('aria-pressed','true') : x.setAttribute('aria-pressed','false'));
+        applyFilter(cat, (searchInput.value||'').toLowerCase());
+      }));
+
+      searchInput.addEventListener('input', (e)=>{
+        const q = e.target.value.trim().toLowerCase();
+        const active = document.querySelector('.filters .btn[aria-pressed="true"]')?.dataset.filter || 'all';
+        applyFilter(active, q);
+      });
+
+      // Lightbox logic
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbCaption = document.getElementById('lbCaption');
+      const lbClose = document.getElementById('lbClose');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+      const downloadBtn = document.getElementById('downloadBtn');
+
+      let currentIndex = 0;
+      function openLightbox(i){
+        currentIndex = i;
+        const data = imageList[currentIndex];
+        lbImg.src = data.full;
+        lbImg.alt = data.title;
+        lbCaption.textContent = data.title;
+        downloadBtn.href = data.full;
+        lightbox.style.display = 'flex';
+        lightbox.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+        // focus for keyboard
+        lbClose.focus();
+      }
+
+      function closeLightbox(){
+        lightbox.style.display = 'none';
+        lightbox.setAttribute('aria-hidden','true');
+        document.body.style.overflow = '';
+      }
+
+      function gotoIndex(i){
+        currentIndex = (i + imageList.length) % imageList.length;
+        const data = imageList[currentIndex];
+        lbImg.src = data.full;
+        lbImg.alt = data.title;
+        lbCaption.textContent = data.title;
+        downloadBtn.href = data.full;
+      }
+
+      prevBtn.addEventListener('click', (e)=>{ e.stopPropagation(); gotoIndex(currentIndex -1); });
+      nextBtn.addEventListener('click', (e)=>{ e.stopPropagation(); gotoIndex(currentIndex +1); });
+      lbClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLightbox(); });
+
+      // keyboard navigation
+      document.addEventListener('keydown', (e)=>{
+        if(lightbox.style.display === 'flex'){
+          if(e.key === 'Escape') closeLightbox();
+          if(e.key === 'ArrowLeft') gotoIndex(currentIndex -1);
+          if(e.key === 'ArrowRight') gotoIndex(currentIndex +1);
+        }
+      });
+
+      // fullscreen
+      fullscreenBtn.addEventListener('click', ()=>{
+        if(!document.fullscreenElement){
+          document.documentElement.requestFullscreen?.();
+        } else { document.exitFullscreen?.(); }
+      });
+
+      // make sure images inside masonry reflow if their size changes
+      window.addEventListener('resize', ()=>{
+        // CSS columns handle layout; no JS necessary
+      });
+
+      // Accessibility: trap focus inside lightbox when open
+      let focusable = [];
+      lightbox.addEventListener('keydown', (e)=>{
+        if(e.key !== 'Tab') return;
+        focusable = Array.from(lightbox.querySelectorAll('button,a,[tabindex]')).filter(x=>!x.disabled);
+        if(focusable.length === 0) return;
+        const idx = focusable.indexOf(document.activeElement);
+        if(e.shiftKey){
+          if(idx <= 0){ focusable[focusable.length-1].focus(); e.preventDefault(); }
+        } else {
+          if(idx === focusable.length-1){ focusable[0].focus(); e.preventDefault(); }
+        }
+      });
+
+      // small enhancement: observe images as they enter viewport for extra animation
+      const io = new IntersectionObserver(entries =>{
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            entry.target.classList.add('visible');
+            // tiny upward animation
+            entry.target.style.transform = 'translateY(0)';
+            io.unobserve(entry.target);
+          }
+        })
+      }, {threshold:0.08});
+      document.querySelectorAll('.thumb').forEach(t => { t.style.transform = 'translateY(10px)'; io.observe(t); });
+
+    })();
+  </script>
+</body>
+</html>

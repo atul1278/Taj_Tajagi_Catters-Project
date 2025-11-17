@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Booking Form - Taj Taazagi Catters</title>
+<style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif;}
+    body {background:#fafafa; padding:40px; color:#222;}
+
+    .container {max-width:800px; margin:auto; background:#fff; padding:30px; border-radius:16px; box-shadow:0 0 25px rgba(0,0,0,0.1);}    
+
+    h1 {text-align:center; margin-bottom:20px; font-size:32px; font-weight:600; color:#be0f3a;}
+
+    form {display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+
+    .full {grid-column:1/3;}
+
+    label {font-weight:600; margin-bottom:6px; display:block;}
+    input, select, textarea {
+        width:100%; padding:12px; border-radius:8px; border:1px solid #ccc; outline:none; font-size:15px;
+        transition:0.3s;
+    }
+    input:focus, select:focus, textarea:focus {border-color:#be0f3a; box-shadow:0 0 8px rgba(190,15,58,0.3);}    
+
+    textarea {height:120px; resize:none;}
+
+    button {
+        grid-column:1/3; padding:15px; font-size:18px; border:none; border-radius:10px; background:#be0f3a; color:#fff;
+        cursor:pointer; transition:0.3s; font-weight:600;
+    }
+    button:hover {background:#ff2359; box-shadow:0 0 12px rgba(255,35,89,0.4);}    
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Book Your Catering</h1>
+
+    <form>
+        <div>
+            <label>Your Name</label>
+            <input type="text" placeholder="Enter your full name" required />
+        </div>
+
+        <div>
+            <label>Your Phone</label>
+            <input type="tel" placeholder="Enter your phone number" required />
+        </div>
+
+        <div>
+            <label>Your Email</label>
+            <input type="email" placeholder="Enter your email address" required />
+        </div>
+
+        <div>
+            <label>Event Date</label>
+            <input type="date" required />
+        </div>
+
+        <div>
+            <label>Event Type</label>
+            <select required>
+                <option value="">Select Event Type</option>
+                <option>Birthday Party</option>
+                <option>Wedding Ceremony</option>
+                <option>Corporate Event</option>
+                <option>Engagement</option>
+                <option>House Party</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Guest Count</label>
+            <input type="number" min="10" placeholder="e.g. 50 Guests" required />
+        </div>
+
+        <div class="full">
+            <label>Food Preference</label>
+            <select required>
+                <option value="">Choose Preference</option>
+                <option>Veg</option>
+                <option>Non-Veg</option>
+                <option>Both</option>
+            </select>
+        </div>
+
+        <div class="full">
+            <label>Address / Venue Location</label>
+            <textarea placeholder="Enter your event location" required></textarea>
+        </div>
+
+        <div class="full">
+            <label>Additional Notes</label>
+            <textarea placeholder="Any additional message..."></textarea>
+        </div>
+
+        <button type="submit">Submit Booking</button>
+    </form>
+</div>
+
+</body>
+</html>
